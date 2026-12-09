@@ -73,9 +73,13 @@
   --space-sm: clamp(16px, 10.67px + 1.481vw, 32px);    /* 16→32    제목↔설명 · 사진↔설명 · 목록 항목 */
   --space-md: clamp(24px, 18.67px + 1.481vw, 40px);    /* 24→40    카드 사이 · 작은 카드 안쪽 · 제목 줄 아래 */
   --space-lg: clamp(32px, 24px + 2.222vw, 56px);       /* 32→56    큰 패널 안쪽 · 콘텐츠 그룹 */
-  --space-xl: clamp(48px, 34.67px + 3.704vw, 88px);    /* 48→88    섹션 안 주요 영역 · 제목 영역↔내용 */
-  --space-2xl: clamp(88px, 69.33px + 5.185vw, 144px);  /* 88→144   마지막 섹션↔안내↔푸터 */
-  --space-3xl: clamp(128px, 101.33px + 7.407vw, 208px);/* 128→208  주요 섹션 사이 */
+  --space-xl: clamp(48px, min(34.67px + 3.704vw, 8vh), 88px);      /* 48→88   섹션 안 주요 영역 · 제목 영역↔내용 */
+  --space-2xl: clamp(88px, min(69.33px + 5.185vw, 12vh), 144px);   /* 88→144  관련된 섹션 사이 · 안내 · 푸터 */
+  --space-3xl: clamp(128px, min(101.33px + 7.407vw, 18vh), 208px); /* 128→208 주요 섹션 사이 */
+  /* 위 세 값은 화면 높이로도 상한을 둠: 1440×900 → 72 · 108 · 162 / 1920×1080 → 86 · 130 · 194 */
+
+  /* PC 본문 최대 폭: 1440px 화면 1120 → 1920px 화면 1240 (상단 내비게이션과 같은 폭이라 좌우 시작선이 맞음) */
+  --content-max: clamp(1120px, 760px + 25vw, 1240px);
 
   --nav-top: 16px;
   --header-h: 60px;                                    /* 떠 있는 캡슐 내비게이션 높이 */
@@ -159,7 +163,7 @@ img, video { height: auto; }
 
 .container {
   width: 100%;
-  max-width: calc(1080px + var(--side) * 2);
+  max-width: calc(var(--content-max) + var(--side) * 2);
   margin: 0 auto;
   padding: 0 var(--side);
 }
@@ -277,7 +281,7 @@ img.photo {
    ========================================================== */
 .site-header {
   position: fixed; top: var(--nav-top); left: 50%; z-index: 50;
-  width: min(1120px, calc(100% - 32px));
+  width: min(var(--content-max), calc(100% - 32px));
   transform: translateX(-50%);
   animation: float-down .9s var(--ease) .1s backwards;
 }
@@ -670,6 +674,8 @@ img.photo {
    공통 영역 (진열대 아래 섹션들)
    ========================================================== */
 .section { padding: var(--space-3xl) 0 0; }
+/* 추천 결과는 바로 위 선물 찾기의 결과라 한 단계 가깝게 */
+.section--result { padding-top: var(--space-2xl); }
 
 .eyebrow {
   display: inline-flex; align-items: center; gap: 10px;
@@ -925,7 +931,7 @@ h2 .en {
 .mydates {
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: var(--space-xl); align-items: start;
-  margin-bottom: var(--space-2xl);
+  margin-bottom: var(--space-xl);
 }
 .mydate-form {
   display: flex; flex-direction: column; gap: var(--space-sm);
@@ -1114,7 +1120,7 @@ h2 .en {
    가운데 정렬 브랜드 푸터: 로고 · 슬로건 → 얇은 선 → 메뉴 → 얇은 선 → 저작권
    아이보리·웜그레이 바탕 그대로, 포레스트 그린은 메뉴에 마우스를 올렸을 때의 밑줄에만 */
 .site-footer {
-  padding: var(--space-3xl) 0 var(--space-xl);
+  padding: var(--space-2xl) 0 var(--space-xl);
   color: var(--text);
   text-align: center;
 }
@@ -1537,7 +1543,7 @@ html.intro-return body { animation: intro-fade-in .45s var(--ease) both; }
 /* ==========================================================
    반응형
    글자 크기·여백은 위의 clamp() 값으로 화면 너비에 맞춰 계속 바뀜. 여기서는 배치만 바꿈.
-   - 대형 데스크톱 1440px 이상: 콘텐츠 폭 1080px 가운데 정렬
+   - 대형 데스크톱 1440px 이상: 콘텐츠 폭 1120~1240px 가운데 정렬
    - 데스크톱·노트북 1024–1439px: 다단 배치 유지
    - 태블릿 768–1023px: 2단 → 1단, 3·4·5단 → 2·3단
    - 모바일 767px 이하: 햄버거 메뉴, 세로 메뉴는 화면 아래 가로 캡슐로
