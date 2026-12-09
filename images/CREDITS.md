@@ -21,7 +21,7 @@
 | hero-still-life.jpg (4:5) | GIFTÉ 메인 사진 (세라믹 컵·책·향초) | https://unsplash.com/photos/xrgUCDahao4 | Jocelyn Morales |
 | default-neutral.jpg (1:1) | GIFTÉ 버전의 기본 이미지 (위 사진을 1:1로 자름) | 위와 같은 사진 | Jocelyn Morales |
 | birthday-cake.jpg | 생일 카테고리 | https://unsplash.com/photos/ajMlo3HQvtU | Stocker LL |
-| boutique/winter-arch.jpg | 전체 배경 (아이보리 아치 너머 딥 그린 몰딩 벽). 윗부분을 1920×1200 가로로 자르고 색은 살짝만 보정 | https://unsplash.com/photos/o__4g0_BUbU | Franco Debartolo |
+| boutique/beige-wall.jpg | 전체 배경 (매끈한 베이지 미장 벽에 비치는 부드러운 햇살). 가로 2240×1400으로 자르고 밝기를 올려 크림 톤으로 보정, 약한 흐림 | https://unsplash.com/photos/GES3XxdSWEg | Pawel Czerwinski |
 
 GIFTÉ 리뉴얼 뒤로는 `banner-gift-box.jpg`, `default.jpg`(분홍 리본 상자)를 화면에서 쓰지 않아요. 파일은 지우지 않고 남겨 뒀어요.
 
