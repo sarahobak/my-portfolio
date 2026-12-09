@@ -985,6 +985,14 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMarquee);   // 글꼴이 늦게 로드되면 길이를 다시 잼
   window.addEventListener('resize', fitMarquee);
 
+  /* 갤러리(gallery.js)가 같은 사진·아이콘·찜·공유 도구를 쓰도록 꺼내 둠 (기존 로직은 그대로) */
+  window.GIFTE = {
+    GIFTS: GIFTS, GIFT_BY_ID: GIFT_BY_ID, WHO: WHO, BUDGET: BUDGET, OCC: OCC,
+    IMAGES: IMAGES, GIFT_IMAGE: GIFT_IMAGE,
+    icon: icon, escapeHTML: escapeHTML, shopURL: shopURL,
+    isWished: isWished, toggleWish: toggleWish, copyText: copyText, toast: toast
+  };
+
   /* ======================================================
      10. 시작
      ====================================================== */

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GIFTÉ · 고민 없는 선물 큐레이션</title>
   <meta name="description" content="누구에게, 얼마로, 어떤 날인지 고르면 어울리는 선물 3개를 골라 드려요. 회원가입 없음 · 판매 없음.">
-  <meta name="theme-color" content="#F3F0E8">
+  <meta name="theme-color" content="#393833">
   <meta property="og:image" content="images/hero-still-life.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,28 +58,21 @@
 
   <a class="skip-link" href="#finder">선물 찾기로 바로 가기</a>
 
-  <!-- 상단 띠 -->
-  <div class="top-strip">
-    <p class="container">
-      <span>회원가입 없음</span><span class="dot" aria-hidden="true"></span><span>판매 없음</span><span class="dot" aria-hidden="true"></span><span>직접 고른 선물 60개</span>
-    </p>
-  </div>
-
-  <!-- 헤더 -->
+  <!-- 쇼룸 배경 (body::before 사진 + body::after 어둡게) 위에 떠 있는 캡슐형 내비게이션 -->
   <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
+    <div class="header-inner">
       <a class="logo" href="#top" aria-label="GIFTÉ 맨 위로">GIFTÉ</a>
 
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="#finder" data-nav="finder">선물 찾기</a>
-        <a href="#occasions" data-nav="occasions">카테고리</a>
-        <a href="#dates" data-nav="dates">기념일</a>
-        <a href="#guide" data-nav="guide">이용 방법</a>
+        <a href="#finder" data-nav="finder"><span class="icon" data-icon="sliders" data-size="16"></span>선물 찾기</a>
+        <a href="#occasions" data-nav="occasions"><span class="icon" data-icon="gift" data-size="16"></span>카테고리</a>
+        <a href="#dates" data-nav="dates"><span class="icon" data-icon="cake" data-size="16"></span>기념일</a>
+        <a href="#guide" data-nav="guide"><span class="icon" data-icon="star" data-size="16"></span>이용 방법</a>
       </nav>
 
       <div class="header-actions">
         <button class="wish-open" type="button" id="wishOpen" aria-haspopup="dialog">
-          <span class="icon" data-icon="heart" data-size="20"></span>
+          <span class="icon" data-icon="heart" data-size="18"></span>
           <span class="wish-open-label">찜</span>
           <span class="wish-count" id="wishCount">0</span>
           <span class="sr-only">개 보기</span>
@@ -92,7 +85,7 @@
     </div>
 
     <div class="mobile-menu" id="mobileMenu" hidden>
-      <nav class="container" aria-label="모바일 메뉴">
+      <nav aria-label="모바일 메뉴">
         <a href="#finder" data-nav="finder">선물 찾기</a>
         <a href="#occasions" data-nav="occasions">카테고리</a>
         <a href="#dates" data-nav="dates">기념일</a>
@@ -102,55 +95,38 @@
     </div>
   </header>
 
+  <!-- 왼쪽 세로 플로팅 메뉴 (모바일에서는 아래쪽 가로 캡슐) -->
+  <nav class="side-dock" aria-label="빠른 메뉴">
+    <a class="dock-btn" href="#finder" data-dock="finder"><span class="icon" data-icon="gift" data-size="20"></span><span class="dock-tip">선물 탐색</span></a>
+    <button class="dock-btn" type="button" data-dock-wish><span class="icon" data-icon="heart" data-size="20"></span><span class="dock-tip">찜 목록</span></button>
+    <a class="dock-btn" href="#dates" data-dock="dates"><span class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="dock-tip">나의 기념일</span></a>
+  </nav>
+
   <main id="top">
-    <!-- ① 메인 -->
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="container hero-inner">
-        <div class="hero-text">
-          <p class="kicker"><span>Vol. 01</span><span class="rule" aria-hidden="true"></span><span>Gift Curation</span></p>
-          <h1 id="heroTitle" lang="en">
-            <span class="hero-line">Good gift.</span>
-            <span class="hero-line">No <mark>guessing.</mark></span>
-          </h1>
-          <p class="hero-desc">누구에게, 얼마로, 어떤 날인지만 고르세요. <br>직접 고른 선물 60개 중에서 어울리는 3개를 골라 드려요.</p>
-          <div class="hero-buttons">
-            <a class="btn btn-primary btn-lg" href="#finder" data-start>
-              선물 찾기 <span class="icon" data-icon="arrowRight" data-size="18"></span>
-            </a>
-            <a class="link-arrow" href="#occasions">카테고리 둘러보기 <span class="icon" data-icon="arrowRight" data-size="16"></span></a>
-          </div>
-          <ul class="trust">
-            <li><span class="icon" data-icon="check" data-size="16"></span>회원가입 없음</li>
-            <li><span class="icon" data-icon="check" data-size="16"></span>판매 없음</li>
-            <li><span class="icon" data-icon="check" data-size="16"></span>1분 완성</li>
-          </ul>
+    <!-- ① 메인: 기프트 부티크 진열대 (카드는 gallery.js가 gifts.js 데이터로 그림) -->
+    <section class="gallery" aria-labelledby="heroTitle">
+      <header class="gallery-head">
+        <p class="gallery-kicker" lang="en"><span>Private Showroom</span><span class="rule" aria-hidden="true"></span><span>The Gift Boutique</span></p>
+        <h1 id="heroTitle" class="gallery-title" lang="en">Good gift. <span>No guessing.</span></h1>
+      </header>
+
+      <div class="carousel" id="carousel" role="region" aria-roledescription="carousel" aria-label="선물 진열대. 왼쪽·오른쪽 화살표 키로 넘겨 볼 수 있어요" tabindex="0">
+        <ol class="carousel-stage" id="carouselStage"></ol>
+      </div>
+
+      <div class="gallery-panel" id="galleryPanel">
+        <button class="glass-circle" type="button" data-carousel="prev" aria-label="이전 선물"><span class="icon" data-icon="chevronDown" data-size="18"></span></button>
+        <span class="gallery-panel-thumb" id="panelThumb" aria-hidden="true"></span>
+        <div class="gallery-panel-info" aria-live="polite">
+          <p class="gallery-panel-name" id="panelName"></p>
+          <p class="gallery-panel-meta" id="panelMeta"></p>
         </div>
-
-        <figure class="hero-visual">
-          <div class="hero-photo has-photo">
-            <span class="icon" data-icon="gift" data-size="96"></span>
-            <img class="photo" src="images/hero-still-life.jpg" alt="자연광이 드는 흰 테이블 위 세라믹 컵, 안경을 올린 책, 켜 둔 향초" width="1200" height="1500" fetchpriority="high">
-          </div>
-          <!-- 라임색 브랜드 카드 (그래픽) -->
-          <div class="brand-card" aria-hidden="true">
-            <p class="brand-card-mark">GIFTÉ</p>
-            <p class="brand-card-sub">Curated<br>gift card</p>
-            <p class="brand-card-no">No. 060</p>
-          </div>
-          <span class="shape-dot" aria-hidden="true"></span>
-          <span class="shape-line" aria-hidden="true"></span>
-          <figcaption class="hero-caption"><span>Still life</span> 세라믹 컵 · 소설 한 권 · 소이 향초</figcaption>
-        </figure>
+        <button class="gallery-panel-detail" type="button" data-carousel="expand">상세 보기</button>
+        <button class="glass-circle" type="button" data-carousel="next" aria-label="다음 선물"><span class="icon" data-icon="chevronDown" data-size="18"></span></button>
       </div>
+
+      <div class="gallery-dots" id="galleryDots" aria-label="선물 위치"></div>
     </section>
-
-    <!-- 흐르는 띠 -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Birthday</span><span>Anniversary</span><span>Graduation</span><span>Housewarming</span><span>Thanks</span><span>Cheer up</span>
-        <span>Birthday</span><span>Anniversary</span><span>Graduation</span><span>Housewarming</span><span>Thanks</span><span>Cheer up</span>
-      </div>
-    </div>
 
     <!-- ② 선물 찾기 -->
     <section class="section" id="finder" aria-labelledby="finderTitle">
@@ -381,6 +357,12 @@
     </div>
   </footer>
 
+  <!-- 선물 상세 (진열 카드의 Expand · 상세 보기) -->
+  <div class="gift-modal" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="giftModalName" hidden>
+    <div class="gift-modal-overlay" data-modal-close></div>
+    <article class="gift-modal-card" id="giftModalCard"></article>
+  </div>
+
   <!-- 찜 목록 -->
   <div class="drawer-overlay" id="drawerOverlay" hidden></div>
   <aside class="drawer" id="wishDrawer" role="dialog" aria-modal="true" aria-labelledby="wishTitle" hidden>
@@ -402,5 +384,6 @@
 
   <script src="gifts.js"></script>
   <script src="app.js"></script>
+  <script src="gallery.js"></script>
 </body>
 </html>
