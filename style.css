@@ -954,6 +954,308 @@ h2 .en {
 .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ==========================================================
+   편지 봉투 인트로 (A Letter for You) — 눌러서 여는 방식
+   html.intro-on 일 때만 보임 (<head>의 스크립트가 이번 탭 첫 방문에만 붙임)
+
+   [기다림] 봉투가 한 번 페이드인한 뒤 멈춰서 클릭(탭·Enter·Space)을 기다림.
+            아래 애니메이션은 모두 .intro.is-open 에만 걸려 있어서 누르기 전에는 절대 실행되지 않음
+   [누른 뒤] 0   – 1.0s  배경(딥 그린 → 아이보리)과 봉투(아이보리 → 딥 그린) 색이 서로 교차하며 반전
+            0.4 – 1.4s  덮개가 위로 3D 회전하며 열림
+            1.4 – 2.5s  편지가 봉투 안에서 위로 올라옴 + 문구 페이드인
+            3.6 – 4.5s  편지가 커지며 화면을 덮고, 인트로가 페이드아웃되며 메인 등장
+   ========================================================== */
+.intro { display: none; }
+
+html.intro-on,
+html.intro-on body { overflow: hidden; }          /* 인트로 동안 뒤쪽 스크롤 잠금 */
+
+/* 인트로가 덮고 있는 동안 메인 문구 등장 애니메이션은 멈춰 두었다가, 인트로가 걷히면 재생 */
+html.intro-on .hero-line,
+html.intro-on .hero h1 mark::before { animation-play-state: paused; }
+
+html.intro-on .intro {
+  /* 봉투 너비: 화면 너비·높이 어느 쪽으로도 넘치지 않게 */
+  --env-w: min(440px, 78vw, 62vh);
+  --intro-ease: cubic-bezier(.65, .05, .25, 1);
+  --intro-swap: 1s cubic-bezier(.45, 0, .2, 1);      /* 색 반전 속도 */
+
+  /* 색 (닫힘 상태): 딥 그린 바탕 + 아이보리 봉투 */
+  --intro-bg: var(--forest);
+  --intro-bg-open: var(--ivory);       /* 열면 봉투 뒤에서 원형으로 번져 나오는 바탕 */
+  --intro-env: var(--ivory);           /* 봉투 앞면 */
+  --intro-env-flap: #F7F4EE;           /* 덮개 바깥 (앞면보다 한 톤 밝게) */
+  --intro-env-inside: #E4DDCD;         /* 봉투 안쪽 종이 */
+  --intro-env-flap-inside: #DDD5C3;    /* 덮개 안쪽 */
+  --intro-env-ink: var(--forest);      /* 봉투 위 로고 */
+  --intro-ui: rgba(243, 240, 232, .7); /* 안내 문구·건너뛰기 */
+  --intro-ui-strong: var(--ivory);
+  --intro-shadow: rgba(0, 0, 0, .5);
+
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  background-color: var(--intro-bg);
+}
+/* 색 (연 상태): 아이보리 바탕 + 딥 그린 봉투. 골드 실링과 편지는 그대로 */
+html.intro-on .intro.is-open {
+  --intro-env: var(--forest);
+  --intro-env-flap: #1F4A3D;
+  --intro-env-inside: var(--forest-deep);
+  --intro-env-flap-inside: #153A2E;
+  --intro-env-ink: var(--ivory);
+  --intro-ui: rgba(41, 45, 41, .6);
+  --intro-ui-strong: var(--forest);
+  --intro-shadow: rgba(16, 42, 34, .38);
+}
+/* 은은한 빛 (중앙이 살짝 밝은 딥 그린) — 열면 사라짐 */
+html.intro-on .intro::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, rgba(40, 87, 71, .55), transparent 65%);
+  transition: opacity var(--intro-swap);
+}
+html.intro-on .intro.is-open::before { opacity: 0; }
+/* 바탕 반전: 아이보리가 봉투 뒤에서 원형으로 번져 화면을 채움.
+   바탕 전체를 한꺼번에 섞으면 중간에 바탕과 봉투가 같은 탁한 색이 되어 봉투가 묻히므로,
+   경계가 또렷한 원으로 바꿔 두 색이 서로 교차하는 느낌을 냄 */
+html.intro-on .intro::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--intro-bg-open);
+  clip-path: circle(0% at 50% 56%);
+  transition: clip-path 1.2s cubic-bezier(.55, 0, .25, 1);
+}
+html.intro-on .intro.is-open::after { clip-path: circle(80% at 50% 56%); }
+.intro-stage, .intro-hint, .intro-skip { z-index: 1; }
+
+.intro-stage {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  width: var(--env-w);
+  /* 편지가 위로 올라올 자리를 남기려고 전체를 조금 아래로 */
+  margin-top: calc(var(--env-w) * .3);
+  animation: intro-env-in .9s var(--ease) both;     /* 허용된 유일한 자동 동작: 처음 등장 */
+}
+
+/* 봉투 = 버튼 하나 (클릭·탭·Enter·Space) */
+.intro-envelope {
+  position: relative; display: block;
+  width: 100%; aspect-ratio: 1.55 / 1;
+  padding: 0; border: 0; background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .5s var(--ease);
+}
+:where(.intro-envelope span) { display: block; }   /* 우선순위 0: 아래 개별 규칙이 이김 */
+.intro-envelope:focus-visible { outline: 2px solid var(--gold); outline-offset: 10px; }
+/* 마우스를 올리면 아주 살짝 떠오름 */
+@media (hover: hover) {
+  .intro:not(.is-open) .intro-envelope:hover { transform: translateY(-5px); }
+  .intro:not(.is-open) .intro-envelope:hover .intro-back { box-shadow: 0 52px 80px -34px var(--intro-shadow), 0 2px 6px rgba(0, 0, 0, .12); }
+}
+.intro.is-open .intro-envelope { cursor: default; pointer-events: none; }   /* 여는 중에는 다시 누를 수 없음 */
+
+/* 봉투 안쪽 (뒷면) */
+.intro-back {
+  position: absolute; inset: 0; z-index: 0;
+  background-color: var(--intro-env-inside);
+  background-image: linear-gradient(180deg, rgba(0, 0, 0, .04), transparent 60%);
+  box-shadow: 0 40px 70px -30px var(--intro-shadow), 0 2px 6px rgba(0, 0, 0, .12);
+  transition: background-color var(--intro-swap), box-shadow .5s var(--ease);
+}
+
+/* 편지 */
+.intro-letter {
+  position: absolute; left: 5%; right: 5%; top: 5%; height: 90%; z-index: 2;
+  background: #FBF9F4;
+  box-shadow: 0 -6px 18px -10px rgba(0, 0, 0, .25);
+  container-type: inline-size;
+}
+/* 위쪽 56%에만 글을 둠 (아래쪽은 봉투 앞면에 가려짐) */
+.intro-letter-inner {
+  position: absolute; left: 0; right: 0; top: 0; height: 56%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4.5cqi;
+  margin: 3.5cqi; padding-top: 2cqi;
+  border: 1px solid rgba(198, 164, 106, .45);
+  text-align: center;
+  opacity: 0;
+}
+.intro-letter-eyebrow {
+  font-family: var(--font-display);
+  font-size: max(9px, 2.8cqi); font-weight: 700; letter-spacing: .22em; text-transform: uppercase; line-height: 1;
+  color: var(--gold);
+}
+.intro-letter-copy {
+  font-family: var(--font-display);
+  font-size: 7.4cqi; font-weight: 800; line-height: 1.08; letter-spacing: -0.035em;
+  color: var(--forest);
+}
+.intro-letter-brand {
+  display: flex; align-items: center; gap: 2.4cqi;
+  font-family: var(--font-display);
+  font-size: max(10px, 3.2cqi); font-weight: 900; letter-spacing: .06em; line-height: 1;
+  color: var(--forest);
+}
+.intro-letter-brand::before,
+.intro-letter-brand::after { content: ""; width: 6cqi; height: 1px; background: var(--gold); }
+
+/* 봉투 앞면 (위쪽이 V자로 파인 주머니). 종이 접힘선은 색과 상관없이 얹히는 반투명 선 */
+.intro-pocket {
+  position: absolute; inset: 0; z-index: 3;
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+  background-color: var(--intro-env);
+  background-image:
+    linear-gradient(to top right, transparent calc(50% - .5px), rgba(41, 45, 41, .08) 50%, transparent calc(50% + .5px)),
+    linear-gradient(to top left, transparent calc(50% - .5px), rgba(41, 45, 41, .08) 50%, transparent calc(50% + .5px)),
+    linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(0, 0, 0, .03));
+  background-size: 50.2% 100%, 50.2% 100%, 100% 100%;
+  background-position: left bottom, right bottom, 0 0;
+  background-repeat: no-repeat;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 11%;
+  transition: background-color var(--intro-swap);
+}
+.intro-pocket-logo {
+  font-family: var(--font-display);
+  font-size: calc(var(--env-w) * .07); font-weight: 900; letter-spacing: -0.04em; line-height: 1;
+  color: var(--intro-env-ink);
+  transition: color var(--intro-swap);
+}
+
+/* 덮개: 위쪽 가장자리를 축으로 뒤로 젖혀지며 열림 (바깥·안쪽 면을 따로 그려 실제 종이처럼) */
+.intro-flap {
+  position: absolute; left: 0; right: 0; top: 0; height: 58%; z-index: 4;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateX(0deg);
+}
+.intro-flap-face {
+  position: absolute; inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transition: background-color var(--intro-swap);
+}
+.intro-flap-front {
+  background-color: var(--intro-env-flap);
+  background-image: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, .05));
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .12));
+}
+.intro-flap-inside {
+  /* 이 면은 제자리에서 한 번 뒤집혀 있으므로 삼각형도 거꾸로 그려야 열렸을 때 꼭짓점이 위를 향함 */
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background-color: var(--intro-env-flap-inside);
+  transform: rotateX(180deg);
+}
+/* 골드 왁스 실링 (덮개 끝에 붙어 함께 열림). 색 반전 때도 그대로 */
+.intro-seal {
+  position: absolute; left: 50%; top: 100%;
+  display: flex; align-items: center; justify-content: center;
+  width: calc(var(--env-w) * .13); aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #E2C690, var(--gold) 55%, #A8864E);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .25), inset 0 0 0 3px rgba(255, 255, 255, .12);
+  font-family: var(--font-display);
+  font-size: calc(var(--env-w) * .06); font-weight: 900; line-height: 1;
+  color: var(--forest-deep);
+  transform: translate(-50%, -50%) translateZ(1px);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+
+.intro-sub {
+  margin-top: clamp(20px, 4vh, 36px);
+  white-space: nowrap;
+  font-size: clamp(13px, 12px + .3vw, 16px); font-weight: 500; letter-spacing: .04em;
+  color: var(--text-sub);
+  opacity: 0;
+}
+
+/* 하단 안내 문구와 건너뛰기 */
+.intro-hint {
+  position: absolute; left: 0; right: 0; bottom: calc(max(24px, env(safe-area-inset-bottom)) + 56px);
+  font-family: var(--font-display);
+  font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; text-align: center;
+  color: var(--intro-ui);
+  pointer-events: none;
+  animation: intro-fade-in .8s var(--ease) .6s both;
+}
+.intro-skip {
+  position: absolute; left: 50%; bottom: max(24px, env(safe-area-inset-bottom));
+  min-height: 44px; padding: 0 14px;
+  font-family: var(--font-display);
+  font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--intro-ui);
+  text-decoration: underline; text-decoration-color: rgba(198, 164, 106, .5); text-underline-offset: 6px;
+  transform: translateX(-50%);
+  transition: color var(--intro-swap);
+  animation: intro-fade-in .8s var(--ease) .6s both;
+}
+.intro-skip:hover { color: var(--intro-ui-strong); }
+.intro-skip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; color: var(--intro-ui-strong); }
+
+/* ---------- 누른 뒤에만 실행되는 애니메이션 ---------- */
+.intro.is-open .intro-hint { animation: intro-hide .5s var(--ease) forwards; }
+.intro.is-open .intro-flap { animation: intro-flap-open 1s var(--intro-ease) .4s both; }
+.intro.is-open .intro-letter {
+  animation:
+    intro-letter-up 1.1s var(--intro-ease) 1.4s both,
+    intro-letter-cover .9s cubic-bezier(.7, 0, .3, 1) 3.6s forwards;
+}
+.intro.is-open .intro-letter-inner {
+  animation:
+    intro-fade-up .8s var(--ease) 1.9s both,
+    intro-hide .3s var(--ease) 3.6s forwards;
+}
+.intro.is-open .intro-sub {
+  animation:
+    intro-fade-up .7s var(--ease) 2.3s both,
+    intro-hide .3s var(--ease) 3.6s forwards;
+}
+.intro.is-open .intro-pocket,
+.intro.is-open .intro-flap-face,
+.intro.is-open .intro-back,
+.intro.is-open .intro-seal { animation: intro-hide .4s var(--ease) 3.75s forwards; }
+html.intro-on .intro.is-open { animation: intro-out .6s var(--ease) 4s forwards; }
+
+/* 건너뛰기: 언제 눌러도 바로 짧게 사라짐 */
+html.intro-on .intro.intro--leaving { animation: intro-out .35s var(--ease) forwards; }
+
+@keyframes intro-env-in {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes intro-flap-open {
+  0%   { transform: perspective(1100px) rotateX(0deg); z-index: 4; }
+  49%  { z-index: 4; }
+  50%  { z-index: 1; }   /* 세워진 순간부터는 편지 뒤로 */
+  100% { transform: perspective(1100px) rotateX(180deg); z-index: 1; }
+}
+@keyframes intro-letter-up {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-60%); }
+}
+/* 편지가 앞으로 나오며 화면을 덮음 (편지와 반전된 바탕이 같은 아이보리라 메인으로 이음새 없이 넘어감) */
+@keyframes intro-letter-cover {
+  0%   { transform: translateY(-60%); z-index: 6; box-shadow: 0 -6px 18px -10px rgba(0, 0, 0, .25); }
+  100% { transform: translateY(-20%) scale(9); z-index: 6; box-shadow: none; }
+}
+@keyframes intro-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes intro-fade-in { from { opacity: 0; } }
+@keyframes intro-hide { to { opacity: 0; } }
+@keyframes intro-out { to { opacity: 0; visibility: hidden; } }
+
+/* 가로로 눕힌 휴대폰처럼 낮은 화면: 봉투를 조금 줄이고 아래 문구 간격을 좁힘 */
+@media (max-height: 480px) {
+  html.intro-on .intro { --env-w: min(440px, 78vw, 50vh); }
+  .intro-sub { margin-top: 12px; }
+  .intro-hint { bottom: 46px; }
+  .intro-skip { bottom: 4px; }
+}
+
+/* 같은 탭에서 다시 들어오거나 새로고침: 인트로 대신 짧은 페이드 */
+html.intro-return body { animation: intro-fade-in .45s var(--ease) both; }
+
+/* ==========================================================
    반응형
    글자 크기·여백·버튼은 위의 clamp() 값으로 화면 너비에 맞춰 계속 줄어듦.
    여기서는 화면 구간별로 "배치"만 바꿈.
@@ -1061,6 +1363,20 @@ h2 .en {
     transition-duration: .01ms !important;
   }
   .marquee-track { animation: none; }
+  /* 인트로: 누르기 전에는 그대로 기다리고, 누르면 움직임 없이 색만 짧게 바뀐 뒤
+     열린 봉투와 편지를 보여 주고 부드럽게 사라짐 */
+  .intro-stage, .intro-hint, .intro-skip,
+  .intro.is-open .intro-flap, .intro.is-open .intro-letter, .intro.is-open .intro-letter-inner,
+  .intro.is-open .intro-sub, .intro.is-open .intro-pocket, .intro.is-open .intro-flap-face,
+  .intro.is-open .intro-back, .intro.is-open .intro-seal { animation: none !important; }
+  .intro-envelope { transition: none; }
+  .intro.is-open .intro-hint { opacity: 0; }
+  .intro.is-open .intro-flap { transform: perspective(1100px) rotateX(180deg); z-index: 1; }
+  .intro.is-open .intro-letter { transform: translateY(-60%); }
+  .intro.is-open .intro-letter-inner, .intro.is-open .intro-sub { opacity: 1; }
+  html.intro-on .intro.is-open { animation: intro-out .6s ease 2s forwards !important; }
+  html.intro-on .intro.intro--leaving { animation: intro-out .2s ease forwards !important; }
+  html.intro-return body { animation: none !important; }
   /* 메인 문구는 움직임 없이 바로 보이게 */
   .hero-line, .hero h1 mark::before { animation: none; }
 }

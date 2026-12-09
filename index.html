@@ -12,8 +12,50 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="style.css">
+  <!-- 인트로: 화면을 그리기 전에 이번 탭에서 처음 들어온 건지 확인 (sessionStorage)
+       - 처음: intro-on (봉투를 눌러 여는 인트로) / 다시 들어옴·새로고침: intro-return (짧은 페이드만)
+       - 저장소를 못 쓰는 환경이면 인트로 없이 바로 메인
+       - intro.js를 불러오지 못하면 봉투를 열 방법이 없으므로, 3초 뒤 인트로를 치워 페이지가 막히지 않게 함 -->
+  <script>
+    (function (d) {
+      try {
+        var KEY = 'gifte.intro.seen';
+        if (sessionStorage.getItem(KEY)) { d.classList.add('intro-return'); return; }
+        sessionStorage.setItem(KEY, '1');
+        d.classList.add('intro-on');
+        setTimeout(function () { if (!window.GIFTE_INTRO_READY) d.classList.remove('intro-on'); }, 3000);
+      } catch (e) { /* 저장소 사용 불가: 인트로 생략 */ }
+    })(document.documentElement);
+  </script>
 </head>
 <body>
+  <!-- 편지 봉투 인트로 (A Letter for You). html.intro-on일 때만 보임
+       봉투를 누르기 전에는 가만히 기다리고, 누르면 색이 반전되며 열림. 끝나면 intro.js가 DOM에서 지움 -->
+  <div class="intro" id="intro" role="dialog" aria-label="GIFTÉ 인트로">
+    <div class="intro-stage">
+      <button class="intro-envelope" type="button" id="introEnvelope" aria-label="봉투 열기 — A little something, just for you.">
+        <span class="intro-back" aria-hidden="true"></span>
+        <span class="intro-letter" aria-hidden="true">
+          <span class="intro-letter-inner">
+            <span class="intro-letter-eyebrow">A Letter for You</span>
+            <span class="intro-letter-copy">A little something,<br>just for you.</span>
+            <span class="intro-letter-brand">GIFTÉ</span>
+          </span>
+        </span>
+        <span class="intro-pocket" aria-hidden="true"><span class="intro-pocket-logo">GIFTÉ</span></span>
+        <span class="intro-flap" aria-hidden="true">
+          <span class="intro-flap-face intro-flap-front"></span>
+          <span class="intro-flap-face intro-flap-inside"></span>
+          <span class="intro-seal">G</span>
+        </span>
+      </button>
+      <p class="intro-sub" aria-hidden="true">Thoughtfully selected, just for you.</p>
+    </div>
+    <p class="intro-hint" lang="en" aria-hidden="true">Click to open</p>
+    <button class="intro-skip" type="button" id="introSkip" lang="en">Skip Intro</button>
+  </div>
+  <script src="intro.js"></script>
+
   <a class="skip-link" href="#finder">선물 찾기로 바로 가기</a>
 
   <!-- 상단 띠 -->
