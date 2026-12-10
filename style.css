@@ -115,20 +115,11 @@ body {
 }
 body.is-locked { overflow: hidden; }
 
-/* ---------- 부티크 배경 (화면에 고정, 사진 한 장) ----------
-   필터는 쓰지 않고, 아이보리 글자가 읽히도록 딥 그린으로 살짝만 눌러 줌 */
-body::before,
-body::after {
-  content: ""; position: fixed; inset: 0; pointer-events: none;
-}
+/* ---------- 메인 배경: 차분한 웜 아이보리 단색 ----------
+   사진·패턴·그라데이션 없음. 인트로는 .intro 자체 배경을 쓰므로 영향 없음 */
 body::before {
-  z-index: -2;
-  background: var(--ivory-bg) url("images/boutique/beige-wall.jpg") center / cover no-repeat;
-}
-body::after {
-  z-index: -1;
-  background:
-    radial-gradient(ellipse 90% 80% at 50% 45%, transparent, rgba(234, 230, 220, .25));
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--ivory-bg);
 }
 
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
@@ -358,6 +349,8 @@ img.photo {
 /* ==========================================================
    왼쪽 세로 플로팅 메뉴
    ========================================================== */
+/* 인트로(봉투)가 떠 있는 동안에는 숨김. 인트로가 완전히 끝나 intro-on 이 풀리면 기존 등장 애니메이션과 함께 나타남 */
+html.intro-on .side-dock, html.intro-on.dock-on .side-dock { visibility: hidden; }
 .side-dock {
   position: fixed; left: clamp(16px, 12px + 0.556vw, 24px); top: 50%; z-index: 40;
   display: flex; flex-direction: column; gap: 8px;
@@ -367,7 +360,14 @@ img.photo {
   -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
   box-shadow: var(--shadow);
   transform: translateY(-50%);
-  animation: float-in-left .9s var(--ease) .35s backwards;
+  /* 선물 찾기 이전 영역에서는 완전히 숨김(클릭·포커스도 안 됨). 선물 찾기부터 기존 등장 애니메이션으로 나타남 */
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .3s var(--ease), visibility 0s linear .3s;
+}
+html.dock-on .side-dock {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transition: opacity .3s var(--ease);
+  animation: float-in-left .7s var(--ease) both;
 }
 .dock-btn {
   position: relative;
@@ -404,6 +404,16 @@ img.photo {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: calc(var(--nav-top) + var(--header-h) + clamp(18px, 3vh, 36px)) 0 clamp(24px, 4vh, 44px);
   overflow-x: clip;
+  isolation: isolate;
+}
+/* 선물 찾기 이전(메인 진열대) 영역에만 배경 사진: 아이보리 벽 앞 올리브 가지.
+   글자가 놓이는 가운데·왼쪽은 아이보리로 살짝 덮고, 아래쪽은 단색 아이보리로 자연스럽게 이어지게 */
+.gallery::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(234, 230, 220, .82) 0%, rgba(234, 230, 220, .66) 18%, rgba(234, 230, 220, .12) 34%, rgba(234, 230, 220, 0) 62%, var(--ivory-bg) 100%),
+    linear-gradient(90deg, rgba(234, 230, 220, .5) 0%, rgba(234, 230, 220, .22) 45%, rgba(234, 230, 220, 0) 75%),
+    url("images/hero-linen.jpg") 50% 40% / cover no-repeat;
 }
 
 .gallery-head { text-align: center; padding: 0 var(--gutter); animation: fade-up .9s var(--ease) .2s backwards; }
@@ -1114,6 +1124,27 @@ h2 .en {
 .faq details p { padding: 0 40px var(--space-md) 0; color: var(--text-sub); font-size: var(--fs-16); line-height: 1.75; }
 .faq details p strong { color: var(--text); }
 
+/* PC: 이용 방법 전체(제목 · 단계 3개 · 소개 · 자주 묻는 질문)를 한 화면에.
+   - 메뉴로 이동하면 섹션 위쪽 큰 여백은 건너뛰고 제목부터 보이게 (scroll-margin)
+   - 섹션 안 간격·카드 안쪽 여백은 화면 높이(vh)에 맞춰 정하고, 질문 4개는 2열로 배치해 높이를 줄임
+   - 글자 크기는 그대로 */
+@media (min-width: 1024px) {
+  #guide { --g-pad: clamp(24px, 3.4vh, 40px); --g-gap: clamp(16px, 2.2vh, 32px); scroll-margin-top: calc(var(--space-3xl) * -1 + 8px); }
+  #guide .section-head { margin-bottom: clamp(24px, 3.6vh, 48px); }
+  #guide .steps { gap: var(--g-gap); }
+  #guide .step { padding: var(--g-pad); }
+  #guide .step h3 { margin-top: var(--space-sm); padding-top: 14px; }
+  #guide .step > .icon { right: var(--g-pad); top: var(--g-pad); }
+  #guide .guide-bottom { gap: var(--g-gap); margin-top: var(--g-gap); }
+  #guide .about, #guide .faq { padding: var(--g-pad); }
+  #guide .about p { margin-top: 12px; }
+  #guide .faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-md); align-items: start; margin-top: 12px; }
+  #guide .faq details:nth-last-child(-n+2) { border-bottom: 0; }
+  #guide .faq details:last-child { border-bottom: 0; }
+  #guide .faq summary { padding: 12px 0; }
+  #guide .faq details p { padding-right: 8px; }
+}
+
 .notice-band { padding: var(--space-2xl) var(--side) 0; font-size: var(--fs-13); color: var(--text-sub); text-align: center; }
 
 /* ---------- 푸터 ----------
@@ -1594,6 +1625,7 @@ html.intro-return body { animation: intro-fade-in .45s var(--ease) both; }
     transform: translateX(-50%);
     animation-name: float-up-center;
   }
+  html.dock-on .side-dock { animation-name: float-up-center; }
   .dock-tip { display: none; }
   .site-footer { padding-bottom: 104px; }
   .toast { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 72px); }

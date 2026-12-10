@@ -24,7 +24,7 @@
 
   var N = SHOWCASE.length;
   var SIDE = Math.min(3, Math.floor((N - 1) / 2));   // 한쪽에 보일 카드 수
-  var current = Math.floor(N / 2);
+  var current = 0;   // 아래 '시작'에서 무작위로 정함
 
   /* ---------- 표시용 글자 ---------- */
   function labelOf(list, id) {
@@ -308,9 +308,21 @@
   }, { passive: true });
 
   /* ---------- 시작 ---------- */
+  // 접속할 때마다 가운데(첫 화면) 선물을 무작위로 고름. 바로 전 접속과 같은 선물은 피함.
+  // 첫 그림(layout(true)) 전에 정하므로 카드가 바뀌어 보이거나 튀지 않음
+  var LAST_KEY = 'gifte.showcase.last';
+  function randomStart() {
+    var last = null;
+    try { last = Number(localStorage.getItem(LAST_KEY)); } catch (e) {}
+    var pool = SHOWCASE.filter(function (id) { return id !== last; });
+    if (!pool.length) pool = SHOWCASE;
+    return SHOWCASE.indexOf(pool[Math.floor(Math.random() * pool.length)]);
+  }
+  current = randomStart();
   // 공유 링크(#gift-번호)로 들어오면 그 선물을 가운데에
   var m = /^#gift-(\d+)$/.exec(location.hash);
   if (m && SHOWCASE.indexOf(Number(m[1])) >= 0) current = SHOWCASE.indexOf(Number(m[1]));
+  try { localStorage.setItem(LAST_KEY, String(SHOWCASE[current])); } catch (e) {}
 
   layout(true);
   updateDock();

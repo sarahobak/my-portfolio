@@ -140,14 +140,14 @@
 
   /* 사진 (images/CREDITS.md 참고) */
   var IMAGES = {
-    candle:     { src: 'images/products/candle.jpg',     alt: '나무 받침 위에 켜 둔 흰 기둥 초' },
-    beauty:     { src: 'images/products/beauty.jpg',     alt: '밝은 바탕 위 뚜껑을 연 크림 용기' },
-    coffee:     { src: 'images/products/coffee.jpg',     alt: '손잡이가 달린 흰 머그잔' },
-    flowers:    { src: 'images/products/flowers.jpg',    alt: '장미와 라넌큘러스 꽃다발' },
-    stationery: { src: 'images/products/stationery.jpg', alt: '밝은 책상 위 펼친 노트와 펜' },
-    dessert:    { src: 'images/dessert.jpg',    alt: '상자에 담긴 초콜릿 트러플' },
-    jewelry:    { src: 'images/products/jewelry.jpg',    alt: '물결무늬 접시 위 귀걸이 한 쌍' },
-    home:       { src: 'images/products/home-decor.jpg', alt: '흰 테이블 위 마른 꽃을 꽂은 유리 화병' },
+    candle:     { src: 'images/products/candle.jpg',     alt: '딥 그린 배경 앞에 세운 아이보리 기둥 초' },
+    beauty:     { src: 'images/products/beauty.jpg',     alt: '트레이 위에 놓인 세이지색 스킨케어 병들과 꽃' },
+    coffee:     { src: 'images/products/coffee.jpg',     alt: '나무 테이블 위 그린 스페클 도자기 컵' },
+    flowers:    { src: 'images/products/flowers.jpg',    alt: '짙은 초록 잎 사이의 흰 장미' },
+    stationery: { src: 'images/products/stationery.jpg', alt: '라탄 매트 위 가죽 노트와 금색 펜' },
+    dessert:    { src: 'images/dessert.jpg',    alt: '초록 그릇에 담은 코코아 트러플' },
+    jewelry:    { src: 'images/products/jewelry.jpg',    alt: '햇살 그림자 속 돌 위의 금 반지' },
+    home:       { src: 'images/products/home-decor.jpg', alt: '창가에 놓인 도자기 화병과 초록 덩굴' },
     plush:      { src: 'images/plush.jpg',      alt: '분홍 의자에 앉은 곰 인형' },
     cake:       { src: 'images/birthday-cake.jpg', alt: '초를 꽂아 불을 붙인 흰 생크림 케이크' }
   };
@@ -163,13 +163,24 @@
     49: 'jewelry',
     13: 'home', 17: 'home', 21: 'home'
   };
-  // 카테고리 카드 사진: 따뜻한 자연광 톤으로 맞춘 3:4 사진 (images/category/*-warm.jpg, 기준은 images/CREDITS.md)
-  IMAGES.occ_birthday     = { src: 'images/category/occ-birthday-warm.jpg',     alt: '창가 테이블 위 흰 생크림 케이크와 꽃' };
-  IMAGES.occ_anniversary  = { src: 'images/category/occ-anniversary-warm.jpg',  alt: '밝은 벽 앞 안개꽃 한 다발' };
-  IMAGES.occ_congrats     = { src: 'images/category/occ-congrats-warm.jpg',     alt: '밝은 바닥 위 펼친 노트와 펜' };
-  IMAGES.occ_housewarming = { src: 'images/category/occ-housewarming-warm.jpg', alt: '침대 옆 협탁 위 도자기 화병과 마른 꽃' };
-  IMAGES.occ_thanks       = { src: 'images/category/occ-thanks-warm.jpg',       alt: '햇빛 드는 테이블 위 찻잔과 받침' };
-  IMAGES.occ_cheer        = { src: 'images/category/occ-cheer.jpg',        alt: '흐린 창가에 켜 둔 초 한 자루' };
+  // 첫 화면 진열대 선물 전용 사진: 상품명·설명(색·소재·형태)과 똑같은 물건이 찍힌 사진만 씀 (images/showcase/, 출처는 images/CREDITS.md)
+  IMAGES.sc_essay    = { src: 'images/showcase/essay-letter.jpg',    alt: '펼친 책 위에 손글씨 메모를 붙여 둔 모습' };
+  IMAGES.sc_cream    = { src: 'images/showcase/hand-cream-trio.jpg', alt: '나무 테이블 위에 나란히 놓인 핸드크림 튜브 세 개' };
+  IMAGES.sc_candle   = { src: 'images/showcase/soy-candle.jpg',      alt: '초록 천 위에 놓인 뚜껑 있는 유리병 향초' };
+  IMAGES.sc_mug      = { src: 'images/showcase/ceramic-mug.jpg',     alt: '나무 테이블 위 손잡이 달린 수제 도자기 머그' };
+  IMAGES.sc_bouquet  = { src: 'images/showcase/bouquet.jpg',         alt: '포장지로 감싼 카네이션과 유칼립투스 꽃다발' };
+  IMAGES.sc_necklace = { src: 'images/showcase/silver-necklace.jpg', alt: '나무 모양 원형 펜던트가 달린 은색 목걸이' };
+  IMAGES.sc_diffuser = { src: 'images/showcase/reed-diffuser.jpg',   alt: '나무 받침 위 유리병에 갈대 스틱을 꽂은 리드 디퓨저' };
+  GIFT_IMAGE[12] = 'sc_essay'; GIFT_IMAGE[3] = 'sc_cream'; GIFT_IMAGE[2] = 'sc_candle'; GIFT_IMAGE[30] = 'sc_mug';
+  GIFT_IMAGE[28] = 'sc_bouquet'; GIFT_IMAGE[49] = 'sc_necklace'; GIFT_IMAGE[13] = 'sc_diffuser';
+
+  // 카테고리 카드 사진: 포레스트 그린·아이보리와 어울리는 선명한 3:4 사진 (images/category/*-warm.jpg, 기준은 images/CREDITS.md)
+  IMAGES.occ_birthday     = { src: 'images/category/occ-birthday-warm.jpg',     alt: '밝은 벽 앞 스파클러를 꽂은 흰 케이크' };
+  IMAGES.occ_anniversary  = { src: 'images/category/occ-anniversary-warm.jpg',  alt: '크라프트지 위에 놓인 흰 튤립 다발' };
+  IMAGES.occ_congrats     = { src: 'images/category/occ-congrats-warm.jpg',     alt: '올리브색 리본을 묶은 흰 선물 상자' };
+  IMAGES.occ_housewarming = { src: 'images/category/occ-housewarming-warm.jpg', alt: '햇빛 드는 벽 앞 테라코타 화분의 올리브 나무' };
+  IMAGES.occ_thanks       = { src: 'images/category/occ-thanks-warm.jpg',       alt: '나무 테이블 위 찻잔과 받침' };
+  IMAGES.occ_cheer        = { src: 'images/category/occ-cheer.jpg',        alt: '촛불 옆에 펼쳐 둔 책' };
   var OCC_IMAGE = {
     birthday: 'occ_birthday', anniversary: 'occ_anniversary', thanks: 'occ_thanks',
     housewarming: 'occ_housewarming', congrats: 'occ_congrats', cheer: 'occ_cheer'
@@ -655,12 +666,12 @@
     { id: 'pepero',    month: 11, day: 11, name: '빼빼로데이',   en: 'Pepero Day',      desc: '가까운 사람과 가볍게 달콤함을 나누는 날', occ: 'thanks', who: 'friend' },
     { id: 'christmas', month: 12, day: 25, name: '크리스마스',   en: 'Christmas',       desc: '한 해를 함께한 사람에게 선물을 건네는 날', occ: 'anniversary' }
   ];
-  IMAGES.date_valentine = { src: 'images/dates/date-valentine.jpg', alt: '나무 테이블 위 뚜껑을 연 초콜릿 상자' };
-  IMAGES.date_whiteday  = { src: 'images/dates/date-whiteday.jpg',  alt: '마른 꽃 사이에 놓인 마카롱과 와플 콘' };
-  IMAGES.date_parents   = { src: 'images/dates/date-parents.jpg',   alt: '밝은 벽 앞 화병에 꽂은 카네이션' };
-  IMAGES.date_teacher   = { src: 'images/dates/date-teacher.jpg',   alt: '손글씨 편지 봉투와 꽃 몇 송이' };
-  IMAGES.date_pepero    = { src: 'images/dates/date-pepero.jpg',    alt: '상자에 담긴 초콜릿과 흩어진 리본' };
-  IMAGES.date_christmas = { src: 'images/dates/date-christmas.jpg', alt: '불빛이 켜진 트리에 걸린 흰 오너먼트' };
+  IMAGES.date_valentine = { src: 'images/dates/date-valentine.jpg', alt: '뚜껑을 연 금빛 초콜릿 상자' };
+  IMAGES.date_whiteday  = { src: 'images/dates/date-whiteday.jpg',  alt: '초록·분홍·흰색 마카롱 세 개를 쌓은 모습' };
+  IMAGES.date_parents   = { src: 'images/dates/date-parents.jpg',   alt: '화병에 꽂은 분홍 카네이션' };
+  IMAGES.date_teacher   = { src: 'images/dates/date-teacher.jpg',   alt: '크라프트 노트 위 만년필' };
+  IMAGES.date_pepero    = { src: 'images/dates/date-pepero.jpg',    alt: '흰 대리석 위 초콜릿과 트러플' };
+  IMAGES.date_christmas = { src: 'images/dates/date-christmas.jpg', alt: '초록 리본을 묶은 크라프트지 선물 상자' };
   var DATES_SHOWN = 4;
   var WEEKDAY = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -1011,4 +1022,19 @@
   syncWishUI();
   applyURLParams();
   updateSpy();
+
+  // 왼쪽 빠른 메뉴: 선물 찾기 섹션이 화면에 들어오기 시작하면 보이고, 그 위(메인 진열대)에서는 숨김
+  (function () {
+    var finder = document.getElementById('finder');
+    if (!finder) return;
+    var root = document.documentElement, ticking = false;
+    function sync() {
+      ticking = false;
+      root.classList.toggle('dock-on', finder.getBoundingClientRect().top <= window.innerHeight * 0.7);
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    sync();
+  })();
 })();
