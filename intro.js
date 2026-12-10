@@ -56,7 +56,7 @@
     intro.classList.add('is-open');
     envelope.setAttribute('aria-disabled', 'true');
     // 애니메이션 이벤트가 오지 않는 환경(백그라운드 탭 등)에서도 반드시 닫힘
-    safety = setTimeout(finish, 6500);
+    safety = setTimeout(finish, 4000);
   }
 
   // 건너뛰기: 열기 전이든 여는 중이든 바로 짧게 페이드아웃
