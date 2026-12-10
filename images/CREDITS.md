@@ -177,3 +177,136 @@ GIFTÉ 리뉴얼 뒤로는 `banner-gift-box.jpg`, `default.jpg`(분홍 리본 �
 | showcase/bouquet.jpg | 계절 꽃다발 (28) | https://unsplash.com/photos/JdLbwqm3ydw | Arjun Lama |
 | showcase/silver-necklace.jpg | 실버 목걸이 (49) | https://unsplash.com/photos/VLy8wPYpV9s | FANQI |
 | showcase/reed-diffuser.jpg | 리드 디퓨저 (13) | https://unsplash.com/photos/8bZN2Rd0uME | Chamfjord. |
+
+---
+
+## 선물 130개 확장 · `images/gifts/`
+
+선물마다 이름과 설명에 맞는 사진을 한 장씩 골랐고, 같은 사진을 두 번 쓰지 않아요. 모두 Unsplash 사진이며, 검색 결과에서 Unsplash+(유료) 표시가 있는 사진은 뺐어요.
+800×800(1:1)로 자르고 대비 +6%, 채도 +5%, 파랑 1.5% 낮춤으로 모두 똑같이 보정했어요. (진열대 선물 7개는 위 `images/showcase/` 사진을 그대로 써요.)
+
+| 파일 | 상품 | 사진 | 작가 |
+| --- | --- | --- | --- |
+| gift-001.jpg | 보온·보냉 텀블러 | https://unsplash.com/photos/OE2xZeARDV8 | Tom Lee |
+| gift-004.jpg | 드립백 커피 샘플러 | https://unsplash.com/photos/7kZXH664hdk | Yachi Chou |
+| gift-005.jpg | 입욕제 세트 | https://unsplash.com/photos/CX_vgt1fG7c | Eir Health |
+| gift-006.jpg | 새틴 수면 안대 | https://unsplash.com/photos/6DPflZmWpnA | Mandy Liz |
+| gift-007.jpg | 도자기 머그잔 2개 세트 | https://unsplash.com/photos/7FdGXKejOE0 | sareh Askarzadeh |
+| gift-008.jpg | 허브티 샘플러 | https://unsplash.com/photos/lIZG9Qmtals | Neringa Normantaite |
+| gift-009.jpg | 드라이플라워 미니 다발 | https://unsplash.com/photos/Vxm213warDA | insung yoon |
+| gift-010.jpg | 무선 충전 패드 | https://unsplash.com/photos/r0Do56ntkBs | Mikey Wu |
+| gift-011.jpg | 가죽 마우스패드 | https://unsplash.com/photos/_g0SLFllfBY | Muhammet SAIN |
+| gift-014.jpg | 가죽 카드지갑 | https://unsplash.com/photos/em37kS8WJJQ | Stephen Phillips - Hostreviews.co.uk |
+| gift-016.jpg | 핸드드립 세트 | https://unsplash.com/photos/F0XGFD9Z1Uk | Nadia Valko |
+| gift-017.jpg | 대용량 디퓨저 | https://unsplash.com/photos/8bZN2Rd0uME | Chamfjord. |
+| gift-018.jpg | 고급 핸드크림 선물 세트 | https://unsplash.com/photos/TzVqLUrFW5U | Miska Sage |
+| gift-019.jpg | 니트 커버 보온 물주머니 | https://unsplash.com/photos/4XlKcKpmjwU | Yuliia Pakhomova |
+| gift-020.jpg | 미니 블루투스 스피커 | https://unsplash.com/photos/gbG65gRAGx4 | Nicolas J Leclercq |
+| gift-021.jpg | 원목 서빙 트레이 | https://unsplash.com/photos/UvdavRxRZ3c | Ben Schnell |
+| gift-022.jpg | 무드등 | https://unsplash.com/photos/fr5OudrHYdQ | Amirhosain Gazor |
+| gift-023.jpg | 가죽 명함 지갑 | https://unsplash.com/photos/chB-ff0cgCU | charlesdeluvio |
+| gift-024.jpg | 진공 보온병 | https://unsplash.com/photos/aOFGgG816ac | Michał Bożek |
+| gift-025.jpg | 스페셜티 원두 | https://unsplash.com/photos/7QlJ79Cj43w | Nadia Valko |
+| gift-026.jpg | 실크 수면 안대·베개 커버 | https://unsplash.com/photos/yJtAmnvc1bs | MANITO SILK |
+| gift-027.jpg | 자동 장우산 | https://unsplash.com/photos/MfRBxyppd30 | Eyram ds |
+| gift-029.jpg | 홈트레이닝 요가 매트 | https://unsplash.com/photos/bHEoayA42qg | Louise Vildmark |
+| gift-031.jpg | 무선 이어폰 | https://unsplash.com/photos/_h50cvQCj_M | Yasin Hasan |
+| gift-032.jpg | 만년필 | https://unsplash.com/photos/hjwKMkehBco | Álvaro Serrano |
+| gift-033.jpg | 미니 마사지건 | https://unsplash.com/photos/evh3_T7G_YA | Kedibone Isaac Makhumisane |
+| gift-034.jpg | 가죽 반지갑 | https://unsplash.com/photos/Xbjf9nnEQ4s | Kisetsu Co |
+| gift-035.jpg | 프리미엄 차 선물 세트 | https://unsplash.com/photos/mumpl9-D7Uc | Alisher Sharip |
+| gift-036.jpg | 니트 머플러 | https://unsplash.com/photos/zhpCD4Y-sVg | Maria Kovalets |
+| gift-037.jpg | 핸드메이드 도자기 볼 세트 | https://unsplash.com/photos/bgIO-u4GEfI | Tom Crew |
+| gift-038.jpg | 와인과 와인잔 세트 | https://unsplash.com/photos/GPwuH2q9mcs | Wolfgang Hasselmann |
+| gift-039.jpg | 무드 조명 스탠드 | https://unsplash.com/photos/PO6n1RM_pbY | Costa Live |
+| gift-040.jpg | 콤팩트 무선 키보드 | https://unsplash.com/photos/cVUPic1cbd4 | Martin Garrido |
+| gift-041.jpg | 소용량 향수 | https://unsplash.com/photos/So4eFi-d1nc | Jessica Weiller |
+| gift-042.jpg | 나무 족욕통 | https://unsplash.com/photos/xugoOgRPngU | Toranong Mahachai |
+| gift-043.jpg | 디자인 전기 포트 | https://unsplash.com/photos/6Pd4M4L25DU | Andrew Valdivia |
+| gift-044.jpg | 즉석 카메라 | https://unsplash.com/photos/nz6-kxqlQ6c | Oleksii Karavan |
+| gift-045.jpg | 스마트 밴드 | https://unsplash.com/photos/VFf1E46qEek | Pongsakorn Sasibutr |
+| gift-046.jpg | 리넨 등 쿠션 | https://unsplash.com/photos/bezUUktFXSI | Deconovo |
+| gift-047.jpg | 노이즈 캔슬링 헤드폰 | https://unsplash.com/photos/lUMj2Zv5HUE | Luke Peterson |
+| gift-048.jpg | 가죽 서류 가방 | https://unsplash.com/photos/BnG4KWAzt9c | Alexandr Sadkov |
+| gift-050.jpg | 가죽 스트랩 손목시계 | https://unsplash.com/photos/xfNeB1stZ_0 | Jaelynn Castillo |
+| gift-051.jpg | 캡슐 커피 머신 | https://unsplash.com/photos/hHHJ1UNFDYM | Frank Ng |
+| gift-052.jpg | 소형 공기청정기 | https://unsplash.com/photos/Yslpbknkg6Y | Nicholas Ng |
+| gift-053.jpg | 호텔식 침구 세트 | https://unsplash.com/photos/lTrbjFd8Iwo | Gabriel Alenius |
+| gift-054.jpg | 스마트워치 | https://unsplash.com/photos/FPEBZJLD8Rs | pratik prasad |
+| gift-056.jpg | 도자기 원데이 클래스 이용권 | https://unsplash.com/photos/5fO9grtkVYo | Laura Tommasina |
+| gift-057.jpg | 핸디형 무선 청소기 | https://unsplash.com/photos/tmw-sC48Rb8 | Dreame Vacuum Cleaner |
+| gift-058.jpg | 스파 이용권 | https://unsplash.com/photos/NuyIyDkQYNw | Snejina Nikolova |
+| gift-059.jpg | 디자인 탁상 조명 | https://unsplash.com/photos/-Gem15xQAE4 | Andy Bob |
+| gift-060.jpg | 전자책 리더기 | https://unsplash.com/photos/K5h_45qTybI | Spencer |
+| gift-061.jpg | 니트 비니 | https://unsplash.com/photos/lJ3ODl-WuDs | Rainier Watch |
+| gift-062.jpg | 가죽 장갑 | https://unsplash.com/photos/5fnmt6S7y4o | Omar Al-Ghosson |
+| gift-063.jpg | 캔버스 토트백 | https://unsplash.com/photos/smTDI-z1rlY | Brando Makes Branding |
+| gift-064.jpg | 실크 스카프 | https://unsplash.com/photos/XJJRjzkYTiY | Branislav Rodman |
+| gift-065.jpg | 가죽 벨트 | https://unsplash.com/photos/eNEa7Gsfzzs | seeetz |
+| gift-066.jpg | 선글라스 | https://unsplash.com/photos/lSl94SZHRgA | Kiran CK |
+| gift-067.jpg | 양말 선물 세트 | https://unsplash.com/photos/u7N77YRs9g0 | NIKHIL |
+| gift-068.jpg | 진주 드롭 귀걸이 | https://unsplash.com/photos/3ai_aJpH9hA | Nataliia Hordiiuk |
+| gift-069.jpg | 골드 후프 귀걸이 | https://unsplash.com/photos/77vl4dH6KKQ | Oscar Ramirez |
+| gift-070.jpg | 실버 큐빅 반지 | https://unsplash.com/photos/kuko1hX_kXw | Sabrianna |
+| gift-071.jpg | 골드 커플링 | https://unsplash.com/photos/hNo86T4HMZM | Adi Albulescu |
+| gift-072.jpg | 진주 목걸이 | https://unsplash.com/photos/QMBar9xvhMU | Paige Johnson |
+| gift-073.jpg | 골드 펜던트 목걸이 | https://unsplash.com/photos/QkZgJ7jWzIs | Atul Mohan |
+| gift-074.jpg | 실버 하트 팔찌 | https://unsplash.com/photos/nMvAcGHF0iQ | Ian Talmacs |
+| gift-075.jpg | 그린 원석 팔찌 | https://unsplash.com/photos/vJRvABwAWX8 | Max Ducourneau |
+| gift-076.jpg | 가죽 주얼리 박스 | https://unsplash.com/photos/ZCtNONJsg-Q | Al Rahmaniyah Packaging |
+| gift-077.jpg | 골드 체인 팔찌 | https://unsplash.com/photos/oO0JAOJhquk | Nataliya Melnychuk |
+| gift-078.jpg | 코럴 립스틱 | https://unsplash.com/photos/NnsqpLjiA94 | Evangeline Sarney |
+| gift-079.jpg | 수분 세럼 | https://unsplash.com/photos/gtxxkGEoaBM | Muhammad Sulyman |
+| gift-080.jpg | 수제 비누 세트 | https://unsplash.com/photos/gKqUuChJ83g | Sincerely Media |
+| gift-081.jpg | 메이크업 브러시 세트 | https://unsplash.com/photos/PEttXYw9hi8 | Edz Norton |
+| gift-082.jpg | 아이섀도 팔레트 | https://unsplash.com/photos/THqdExpC5eE | zeliang xiao |
+| gift-083.jpg | 우드 헤어 브러시 | https://unsplash.com/photos/yY8AcUBwQs8 | micheile henderson |
+| gift-084.jpg | 네일 컬러 세트 | https://unsplash.com/photos/S6crviGv5wY | pure julia |
+| gift-085.jpg | 인센스 스틱·홀더 세트 | https://unsplash.com/photos/d_YI6RQdyoE | petr sidorov |
+| gift-086.jpg | 테이퍼 캔들·촛대 세트 | https://unsplash.com/photos/AXLIQij30r0 | Phil Hearing |
+| gift-087.jpg | 페이스 오일 | https://unsplash.com/photos/F7_TdvQTINs | Kadarius Seegars |
+| gift-088.jpg | 에센셜 오일 | https://unsplash.com/photos/0FHNXqyqgg4 | Kadarius Seegars |
+| gift-089.jpg | 아로마 디퓨저 세트 | https://unsplash.com/photos/AuhPy2NofM0 | volant |
+| gift-090.jpg | 라벤더 사쉐 세트 | https://unsplash.com/photos/-Vic1xu_sPI | Amy Vosters |
+| gift-091.jpg | 몬스테라 화분 | https://unsplash.com/photos/bwsTJMnhcwE | feey |
+| gift-092.jpg | 도자기 화병 | https://unsplash.com/photos/WUrXahlyjBo | Mathilde Langevin |
+| gift-093.jpg | 청키 니트 블랭킷 | https://unsplash.com/photos/VSRjzIj0148 | Bearaby |
+| gift-094.jpg | 미니멀 벽시계 | https://unsplash.com/photos/L0xOtAnv94Y | Ocean Ng |
+| gift-095.jpg | 베이지 와플 담요 | https://unsplash.com/photos/ftj5cJbA2UY | Sohail Asim |
+| gift-096.jpg | 대용량 보조배터리 | https://unsplash.com/photos/7JbgHNq4h4k | Andrey Matveev |
+| gift-097.jpg | 태블릿과 펜슬 | https://unsplash.com/photos/ipgtlzD86O4 | Kelly Sikkema |
+| gift-098.jpg | 미러리스 카메라 | https://unsplash.com/photos/InK0X-GDjrQ | Maddy |
+| gift-099.jpg | 턴테이블 | https://unsplash.com/photos/F-B7kWlkxDQ | Travis Yewell |
+| gift-100.jpg | 미니 빔프로젝터 | https://unsplash.com/photos/WU4ek4KCyjw | Dylan Calluy |
+| gift-101.jpg | 가죽 다이어리 | https://unsplash.com/photos/i-ut6Z7qOnc | Rich Smith |
+| gift-102.jpg | 메탈 볼펜 | https://unsplash.com/photos/19j818eW0s8 | CHUTTERSNAP |
+| gift-103.jpg | 코퍼 스탠드 조명 | https://unsplash.com/photos/VDPauwJ_sHo | Sincerely Media |
+| gift-104.jpg | 실링 왁스 스탬프 세트 | https://unsplash.com/photos/j0VL_haSyhM | SHAN LU |
+| gift-105.jpg | 우드 탁상 달력 | https://unsplash.com/photos/mBRtqyC_Iq0 | Blessing Ri |
+| gift-106.jpg | 우드 데스크 트레이 | https://unsplash.com/photos/msvtLRzW8aY | Sayan Majhi |
+| gift-107.jpg | 파스텔 색연필 세트 | https://unsplash.com/photos/49iJ7bzbCoI | Lucas George Wendt |
+| gift-108.jpg | 모래시계 | https://unsplash.com/photos/Xd_H7iOwKN0 | Gaelle Marcel |
+| gift-109.jpg | 수제 초콜릿 박스 | https://unsplash.com/photos/Kfdvn0cW9FE | sooji min |
+| gift-110.jpg | 마카롱 선물 세트 | https://unsplash.com/photos/2Zlvt-Uf73s | Taylor Vick |
+| gift-111.jpg | 천연 꿀 선물 | https://unsplash.com/photos/Asj5DFw8UAw | Art Rachen |
+| gift-112.jpg | 과일 바구니 | https://unsplash.com/photos/B03lGNvTxGs | Nataliya Melnychuk |
+| gift-113.jpg | 버터 쿠키 틴 | https://unsplash.com/photos/xbi2PLd-X04 | Lee Milo |
+| gift-114.jpg | 프리미엄 올리브 오일 | https://unsplash.com/photos/uOBApnN_K7w | Roberta Sorge |
+| gift-115.jpg | 딸기 생크림 케이크 | https://unsplash.com/photos/7ourhaJ2sJc | Summer Time |
+| gift-116.jpg | 원목 체스 세트 | https://unsplash.com/photos/hayc4n2dI-k | Daniel Stiel |
+| gift-117.jpg | 직소 퍼즐 | https://unsplash.com/photos/SqjhKY9877M | Jonny Gios |
+| gift-118.jpg | 캠핑 랜턴 | https://unsplash.com/photos/j5UrlJ6urKQ | Evgeni Tcherkasski |
+| gift-119.jpg | 곰인형 | https://unsplash.com/photos/8xpfM2QHJSE | Izabelly Marques |
+| gift-120.jpg | 뜨개질 키트 | https://unsplash.com/photos/tkoRh1YvIQU | la crafter |
+| gift-121.jpg | 수채화 물감 세트 | https://unsplash.com/photos/BZUo9Tf83HQ | Wioleta Zakrzewska |
+| gift-122.jpg | 원목 장난감 기차 | https://unsplash.com/photos/wwNSR5Cs_MY | Jacek Pobłocki |
+| gift-123.jpg | 공연 관람권 | https://unsplash.com/photos/ebsrin6WqxQ | Liam McGarry |
+| gift-124.jpg | 전시 관람권 | https://unsplash.com/photos/DeTWuVp6prg | Zalfa Imani |
+| gift-125.jpg | 호텔 숙박권 | https://unsplash.com/photos/0ppqZpWTkXE | João Emanuel |
+| gift-126.jpg | 글램핑 이용권 | https://unsplash.com/photos/VvYgkDlwbkE | Lindsay Doyle |
+| gift-127.jpg | 쿠킹 클래스 이용권 | https://unsplash.com/photos/uB7q7aipU2o | Jonathan Borba |
+| gift-128.jpg | 서핑 강습권 | https://unsplash.com/photos/eDvBvr3ZZWk | Frames For Your Heart |
+| gift-129.jpg | 영화 관람권 | https://unsplash.com/photos/tAaCtM453kM | Lennon Cheng |
+| gift-130.jpg | 하드 캐리어 | https://unsplash.com/photos/5SWgIJSsVJo | Kit (formerly ConvertKit) |
+| gift-131.jpg | 가죽 여권 지갑 | https://unsplash.com/photos/FMuxPtlE89E | Sidney Pearce |
+| gift-132.jpg | 견과·건과일 선물 세트 | https://unsplash.com/photos/pUa1On18Jno | Maksim Shutov |

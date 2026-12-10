@@ -84,19 +84,40 @@
     { id: 'b3', label: '5~10만 원', title: '5~10만 원대' },
     { id: 'b4', label: '10만 원 이상', title: '10만 원 이상' }
   ];
+  // 선물 목적 14가지 (여러 개 고를 수 있음). keywords는 그날에 어울리는 취향 → 추천 순서에 반영
   var OCC = [
-    { id: 'birthday', label: '생일', icon: 'cake', desc: '취향을 아는 사이라면, 오래 쓰는 물건으로', keywords: ['취향', '오래 쓰는'] },
-    { id: 'anniversary', label: '기념일', icon: 'heart', desc: '둘만의 날을 기억하게 하는 선물', keywords: ['감성적', '고급스러운'] },
-    { id: 'thanks', label: '감사', icon: 'flower', desc: '부담은 적게, 마음은 분명하게', keywords: ['가성비', '감성적'] },
-    { id: 'housewarming', label: '집들이', icon: 'home', desc: '새 공간에 바로 놓아 둘 수 있는 것', keywords: ['실용적', '감성적'] },
-    { id: 'congrats', label: '축하(취업·승진)', title: '축하', icon: 'star', desc: '새 출발을 응원하는 실용적인 선물', keywords: ['실용적', '고급스러운'] },
-    { id: 'cheer', label: '응원·위로', title: '응원', icon: 'sparkle', desc: '말 대신 건네는 작은 쉼', keywords: ['휴식', '건강'] }
+    { id: 'birthday', label: '생일', keywords: ['취향', '오래 쓰는'] },
+    { id: 'anniversary', label: '기념일', keywords: ['감성적', '고급스러운'] },
+    { id: 'christmas', label: '크리스마스', keywords: ['감성적', '취향'] },
+    { id: 'valentine', label: '밸런타인데이', keywords: ['감성적', '고급스러운'] },
+    { id: 'whiteday', label: '화이트데이', keywords: ['감성적', '취향'] },
+    { id: 'parentsday', label: '어버이날', keywords: ['건강', '고급스러운'] },
+    { id: 'teachersday', label: '스승의 날', keywords: ['고급스러운', '감성적'] },
+    { id: 'graduation', label: '졸업·입학', keywords: ['실용적', '오래 쓰는'] },
+    { id: 'job', label: '취업·승진', keywords: ['실용적', '고급스러운'] },
+    { id: 'housewarming', label: '집들이', keywords: ['실용적', '감성적'] },
+    { id: 'wedding', label: '결혼·결혼기념일', keywords: ['고급스러운', '오래 쓰는'] },
+    { id: 'baby', label: '출산·육아', keywords: ['실용적', '휴식'] },
+    { id: 'thanks', label: '감사·답례', keywords: ['가성비', '감성적'] },
+    { id: 'justbecause', label: '특별한 이유 없는 선물', title: '특별한 이유 없는', keywords: ['휴식', '취향'] }
   ];
+  // 예전 공유 링크(?occ=congrats, cheer)를 새 목적으로 바꿔 줌
+  var OCC_LEGACY = { congrats: ['graduation', 'job'], cheer: ['justbecause'] };
+  // 카테고리 카드 (누르면 picks의 목적을 골라 둠)
+  var OCC_CARDS = [
+    { id: 'birthday', label: '생일', icon: 'cake', picks: ['birthday'] },
+    { id: 'anniversary', label: '기념일', icon: 'heart', picks: ['anniversary'] },
+    { id: 'housewarming', label: '집들이', icon: 'home', picks: ['housewarming'] },
+    { id: 'thanks', label: '감사', icon: 'flower', picks: ['thanks'] },
+    { id: 'congrats', label: '취업·졸업', icon: 'star', picks: OCC_LEGACY.congrats },
+    { id: 'cheer', label: '응원·위로', icon: 'sparkle', picks: OCC_LEGACY.cheer }
+  ];
+  var CATEGORIES = window.GIFT_CATEGORIES || [];
 
   var QUESTIONS = [
     { key: 'who', title: '누구에게 주나요?', options: WHO },
     { key: 'budget', title: '예산은 얼마인가요?', options: BUDGET },
-    { key: 'occ', title: '어떤 날인가요?', options: OCC }
+    { key: 'occ', title: '어떤 날인가요?', options: OCC, multi: true, hint: '여러 개 골라도, 고르지 않아도 괜찮아요' }
   ];
 
   var GIFTS = window.GIFTS || [];
@@ -139,40 +160,16 @@
   }
 
   /* 사진 (images/CREDITS.md 참고) */
-  var IMAGES = {
-    candle:     { src: 'images/products/candle.jpg',     alt: '딥 그린 배경 앞에 세운 아이보리 기둥 초' },
-    beauty:     { src: 'images/products/beauty.jpg',     alt: '트레이 위에 놓인 세이지색 스킨케어 병들과 꽃' },
-    coffee:     { src: 'images/products/coffee.jpg',     alt: '나무 테이블 위 그린 스페클 도자기 컵' },
-    flowers:    { src: 'images/products/flowers.jpg',    alt: '짙은 초록 잎 사이의 흰 장미' },
-    stationery: { src: 'images/products/stationery.jpg', alt: '라탄 매트 위 가죽 노트와 금색 펜' },
-    dessert:    { src: 'images/dessert.jpg',    alt: '초록 그릇에 담은 코코아 트러플' },
-    jewelry:    { src: 'images/products/jewelry.jpg',    alt: '햇살 그림자 속 돌 위의 금 반지' },
-    home:       { src: 'images/products/home-decor.jpg', alt: '창가에 놓인 도자기 화병과 초록 덩굴' },
-    plush:      { src: 'images/plush.jpg',      alt: '분홍 의자에 앉은 곰 인형' },
-    cake:       { src: 'images/birthday-cake.jpg', alt: '초를 꽂아 불을 붙인 흰 생크림 케이크' }
-  };
+  var IMAGES = {};
   var DEFAULT_IMAGE = 'images/default-neutral.jpg';
 
-  // 사진과 잘 맞는 선물만 연결. 나머지는 지금처럼 선 아이콘 그림을 씀
-  var GIFT_IMAGE = {
-    2: 'candle',
-    3: 'beauty', 5: 'beauty', 18: 'beauty', 41: 'beauty',
-    1: 'coffee', 4: 'coffee', 7: 'coffee', 8: 'coffee', 16: 'coffee', 25: 'coffee', 30: 'coffee', 35: 'coffee',
-    9: 'flowers', 28: 'flowers',
-    12: 'stationery', 32: 'stationery',
-    49: 'jewelry',
-    13: 'home', 17: 'home', 21: 'home'
-  };
-  // 첫 화면 진열대 선물 전용 사진: 상품명·설명(색·소재·형태)과 똑같은 물건이 찍힌 사진만 씀 (images/showcase/, 출처는 images/CREDITS.md)
-  IMAGES.sc_essay    = { src: 'images/showcase/essay-letter.jpg',    alt: '펼친 책 위에 손글씨 메모를 붙여 둔 모습' };
-  IMAGES.sc_cream    = { src: 'images/showcase/hand-cream-trio.jpg', alt: '나무 테이블 위에 나란히 놓인 핸드크림 튜브 세 개' };
-  IMAGES.sc_candle   = { src: 'images/showcase/soy-candle.jpg',      alt: '초록 천 위에 놓인 뚜껑 있는 유리병 향초' };
-  IMAGES.sc_mug      = { src: 'images/showcase/ceramic-mug.jpg',     alt: '나무 테이블 위 손잡이 달린 수제 도자기 머그' };
-  IMAGES.sc_bouquet  = { src: 'images/showcase/bouquet.jpg',         alt: '포장지로 감싼 카네이션과 유칼립투스 꽃다발' };
-  IMAGES.sc_necklace = { src: 'images/showcase/silver-necklace.jpg', alt: '나무 모양 원형 펜던트가 달린 은색 목걸이' };
-  IMAGES.sc_diffuser = { src: 'images/showcase/reed-diffuser.jpg',   alt: '나무 받침 위 유리병에 갈대 스틱을 꽂은 리드 디퓨저' };
-  GIFT_IMAGE[12] = 'sc_essay'; GIFT_IMAGE[3] = 'sc_cream'; GIFT_IMAGE[2] = 'sc_candle'; GIFT_IMAGE[30] = 'sc_mug';
-  GIFT_IMAGE[28] = 'sc_bouquet'; GIFT_IMAGE[49] = 'sc_necklace'; GIFT_IMAGE[13] = 'sc_diffuser';
+  // 선물 사진: gifts.js의 image·alt를 그대로 씀 (선물마다 다른 사진 한 장)
+  var GIFT_IMAGE = {};
+  GIFTS.forEach(function (g) {
+    if (!g.image) return;
+    IMAGES['gift_' + g.id] = { src: g.image, alt: g.alt };
+    GIFT_IMAGE[g.id] = 'gift_' + g.id;
+  });
 
   // 카테고리 카드 사진: 포레스트 그린·아이보리와 어울리는 선명한 3:4 사진 (images/category/*-warm.jpg, 기준은 images/CREDITS.md)
   IMAGES.occ_birthday     = { src: 'images/category/occ-birthday-warm.jpg',     alt: '밝은 벽 앞 스파클러를 꽂은 흰 케이크' };
@@ -195,7 +192,7 @@
   // 사진을 못 불러오면 깨진 그림 대신 기본 이미지로, 그것도 안 되면 사진을 빼고 아이콘 그림을 보여 줌
   document.addEventListener('error', function (e) {
     var img = e.target;
-    if (!img || img.tagName !== 'IMG' || !img.classList.contains('photo')) return;
+    if (!img || img.tagName !== 'IMG' || !(img.classList.contains('photo') || img.closest('.showcase-media, .gift-modal-media, .gallery-panel-thumb'))) return;
     if (img.getAttribute('data-fallback')) {
       var box = img.parentNode;
       img.remove();
@@ -222,26 +219,38 @@
 
   function renderQuestions() {
     $('#questions').innerHTML = QUESTIONS.map(function (q, i) {
+      var type = q.multi ? 'checkbox' : 'radio';
       return '<fieldset class="question" data-q="' + q.key + '">' +
-        '<legend><span class="q-num"><span class="num-text">' + (i + 1) + '</span>' + icon('check', 14) + '</span>' + q.title + '</legend>' +
+        '<legend><span class="q-num"><span class="num-text">' + (i + 1) + '</span>' + icon('check', 14) + '</span>' + q.title + (q.hint ? '<span class="q-hint">' + q.hint + '</span>' : '') + '</legend>' +
         '<div class="chips">' + q.options.map(function (o) {
-          return '<label class="chip"><input type="radio" name="' + q.key + '" value="' + o.id + '"><span>' + o.label + '</span></label>';
+          return '<label class="chip"><input type="' + type + '" name="' + q.key + '" value="' + o.id + '"><span>' + o.label + '</span></label>';
         }).join('') + '</div></fieldset>';
     }).join('');
   }
 
+  /** 고른 조건. 하나만 고르는 질문은 id(없으면 null), 여러 개 고르는 질문은 id 배열(없으면 빈 배열) */
   function getSelection() {
     var data = {};
     QUESTIONS.forEach(function (q) {
-      var checked = form.querySelector('input[name="' + q.key + '"]:checked');
-      data[q.key] = checked ? checked.value : null;
+      var ids = $$('input[name="' + q.key + '"]:checked', form).map(function (el) { return el.value; });
+      data[q.key] = q.multi ? ids : (ids[0] || null);
     });
     return data;
   }
 
+  function hasAnswer(sel, q) { return q.multi ? sel[q.key].length > 0 : !!sel[q.key]; }
+
+  // 체크박스(선물 목적)는 이미 고른 것을 지우지 않고 더함
   function setChoice(key, value) {
     var input = form.querySelector('input[name="' + key + '"][value="' + value + '"]');
     if (input) input.checked = true;
+  }
+
+  /** 고른 목적을 짧은 글로: 없으면 '', 2개까지는 모두, 3개부터는 '생일 외 2가지' */
+  function occText(ids) {
+    var names = ids.map(function (id) { return titleOf(find(OCC, id)); });
+    if (names.length > 2) return names[0] + ' 외 ' + (names.length - 1) + '가지';
+    return names.join(', ');
   }
 
   function updateFinder() {
@@ -249,22 +258,27 @@
     var left = 0;
     var parts = QUESTIONS.map(function (q) {
       var fs = form.querySelector('[data-q="' + q.key + '"]');
-      var opt = sel[q.key] ? find(q.options, sel[q.key]) : null;
-      fs.classList.toggle('is-done', !!opt);
-      if (!opt) { left++; return '<span class="empty">—</span>'; }
+      var done = hasAnswer(sel, q);
+      fs.classList.toggle('is-done', done);
+      if (!done) {
+        if (!q.multi) left++;
+        return '<span class="empty">—</span>';
+      }
+      if (q.multi) return escapeHTML(occText(sel[q.key]));
+      var opt = find(q.options, sel[q.key]);
       return escapeHTML(titleOf(opt) === '나' ? '나에게' : titleOf(opt));
     });
     $('#summary').innerHTML = parts.join(' · ');
     $('#recommendBtn').disabled = left > 0;
     $('#finderHint').textContent = left > 0
-      ? left + '개 더 고르면 추천받을 수 있어요'
-      : '좋아요. 버튼을 누르면 바로 추천해 드려요';
+      ? '받는 사람과 예산을 고르면 추천받을 수 있어요'
+      : (sel.occ.length ? '좋아요. 버튼을 누르면 바로 추천해 드려요' : '이대로 추천받거나, 어떤 날인지 더 골라 보세요');
   }
 
   /** 아직 안 고른 첫 질문(없으면 첫 질문)에 초점 */
   function focusFinder(key) {
     var sel = getSelection();
-    var target = key || (QUESTIONS.filter(function (q) { return !sel[q.key]; })[0] || QUESTIONS[0]).key;
+    var target = key || (QUESTIONS.filter(function (q) { return !hasAnswer(sel, q); })[0] || QUESTIONS[0]).key;
     var input = form.querySelector('input[name="' + target + '"]:checked') ||
       form.querySelector('input[name="' + target + '"]');
     scrollToEl($('#finder'));
@@ -278,37 +292,83 @@
      ====================================================== */
   var state = { sel: null, pool: [], shown: 0 };
 
-  function preferKeywords(list, occId) {
-    var kw = find(OCC, occId).keywords;
-    var score = function (g) { return g.keywords.filter(function (k) { return kw.indexOf(k) > -1; }).length; };
-    // 섞은 뒤 '그날에 어울리는 키워드'가 많은 순서로 (같은 점수 안에서는 무작위 순서 유지)
-    return shuffle(list.slice()).sort(function (a, b) { return score(b) - score(a); });
+  // 최근에 보여 준 선물 (이번 탭 안에서만). 다시 추천받을 때 순서를 뒤로 미뤄 같은 선물만 반복되지 않게 함
+  var RECENT_KEY = 'gifte.recent.v1';
+  var recent = [];
+  try { recent = JSON.parse(sessionStorage.getItem(RECENT_KEY) || '[]'); } catch (e) { recent = []; }
+  if (!Array.isArray(recent)) recent = [];
+  function rememberShown(ids) {
+    recent = ids.concat(recent.filter(function (id) { return ids.indexOf(id) < 0; })).slice(0, 12);
+    try { sessionStorage.setItem(RECENT_KEY, JSON.stringify(recent)); } catch (e) { /* 저장 불가 환경 */ }
   }
+
+  /** 고른 목적 가운데 이 선물에 맞는 것들 */
+  function matchedOcc(g, occIds) {
+    return occIds.filter(function (id) { return g.occasion.indexOf(id) > -1; });
+  }
+
+  /** 점수 높은 순으로 하나씩 고름. 고를 때마다 '아직 안 나온 목적'은 더하고 '방금 나온 카테고리'는 뺌 */
+  function rankGifts(list, occIds) {
+    var kw = {};   // 고른 목적들에 어울리는 취향 키워드
+    occIds.forEach(function (id) { find(OCC, id).keywords.forEach(function (k) { kw[k] = true; }); });
+
+    var rest = list.map(function (g) {
+      var hits = matchedOcc(g, occIds);
+      var score = Math.random() * 2;                                              // 같은 조건에서도 매번 조금씩 다르게
+      if (occIds.length) score += 6 * hits.length / occIds.length;                // 고른 목적을 많이 만족할수록 앞으로
+      score += 0.5 * g.keywords.filter(function (k) { return kw[k]; }).length;    // 취향
+      if (recent.indexOf(g.id) > -1) score -= 2.5;                                // 방금 본 선물은 뒤로
+      return { g: g, hits: hits, score: score };
+    });
+
+    var out = [], covered = {}, lastCats = [];
+    while (rest.length) {
+      var best = 0, bestScore = -Infinity;
+      rest.forEach(function (r, i) {
+        var s = r.score;
+        s += 1.5 * r.hits.filter(function (id) { return !covered[id]; }).length;
+        if (lastCats.indexOf(r.g.category) > -1) s -= 2.5;
+        if (s > bestScore) { bestScore = s; best = i; }
+      });
+      var pick = rest.splice(best, 1)[0];
+      pick.hits.forEach(function (id) { covered[id] = true; });
+      lastCats = [pick.g.category].concat(lastCats).slice(0, 2);
+      out.push(pick.g);
+    }
+    return out;
+  }
+
+  var MIN_POOL = 6;   // 이보다 적으면 받는 사람 조건까지 넓혀 비슷한 선물을 채움
 
   function buildPool(sel) {
     var used = {};
     var pool = [];
     function add(list, similar) {
-      list.forEach(function (g) {
-        if (used[g.id]) return;
+      list = list.filter(function (g) { return !used[g.id]; });   // 같은 선물은 한 번만
+      rankGifts(list, sel.occ).forEach(function (g) {
         used[g.id] = true;
         pool.push({ gift: g, similar: similar });
       });
     }
+    function fitsOcc(g) { return !sel.occ.length || matchedOcc(g, sel.occ).length > 0; }
+
     var forWho = GIFTS.filter(function (g) { return g.who.indexOf(sel.who) > -1; });
     var sameBudget = forWho.filter(function (g) { return g.budget === sel.budget; });
 
-    // 1) 세 조건이 모두 맞는 선물
-    add(preferKeywords(sameBudget.filter(function (g) { return g.occasion.indexOf(sel.occ) > -1; }), sel.occ), false);
-    // 2) 모자라면 '어떤 날'을 빼고
-    add(preferKeywords(sameBudget, sel.occ), true);
+    // 1) 받는 사람·예산이 맞고, 고른 목적 중 하나 이상에 어울리는 선물 (목적을 안 골랐으면 전부)
+    add(sameBudget.filter(fitsOcc), false);
+    // 2) 모자라면 목적을 빼고
+    add(sameBudget, true);
     // 3) 그래도 모자라면 예산 한 칸 아래에서
     var idx = BUDGET.findIndex(function (b) { return b.id === sel.budget; });
     if (idx > 0) {
       var lower = forWho.filter(function (g) { return g.budget === BUDGET[idx - 1].id; });
-      var lowerMatch = lower.filter(function (g) { return g.occasion.indexOf(sel.occ) > -1; });
-      add(preferKeywords(lowerMatch, sel.occ), true);
-      add(preferKeywords(lower, sel.occ), true);
+      add(lower.filter(fitsOcc), true);
+      add(lower, true);
+    }
+    // 4) 그래도 모자라면 같은 예산·목적의 다른 선물까지
+    if (pool.length < MIN_POOL) {
+      add(GIFTS.filter(function (g) { return g.budget === sel.budget && fitsOcc(g); }), true);
     }
     return pool;
   }
@@ -318,16 +378,33 @@
   var cardSeq = 0;
 
   function resultTitle(sel) {
-    var who = find(WHO, sel.who), budget = find(BUDGET, sel.budget), occ = find(OCC, sel.occ);
-    return escapeHTML(titleOf(who)) + '에게 줄 ' + escapeHTML(budget.title) + ' ' + escapeHTML(titleOf(occ)) + ' 선물이에요';
+    var who = find(WHO, sel.who), budget = find(BUDGET, sel.budget);
+    var occ = occText(sel.occ);
+    return escapeHTML(titleOf(who)) + '에게 줄 ' + escapeHTML(budget.title) + ' ' +
+      (sel.occ.length ? escapeHTML(occ) + ' ' : '') + '선물이에요';
   }
 
   function renderCondChips(sel) {
     $('#condChips').innerHTML = QUESTIONS.map(function (q) {
-      var opt = find(q.options, sel[q.key]);
-      return '<button class="cond-chip" type="button" data-edit="' + q.key + '" aria-label="' + escapeHTML(q.title) + ' ' + escapeHTML(opt.label) + ', 바꾸기">' +
-        escapeHTML(opt.label) + icon('edit', 14) + '</button>';
+      var ids = q.multi ? sel[q.key] : [sel[q.key]];
+      var labels = ids.length ? ids.map(function (id) { return find(q.options, id).label; }) : ['어떤 날이든'];
+      return labels.map(function (label) {
+        return '<button class="cond-chip" type="button" data-edit="' + q.key + '" aria-label="' + escapeHTML(q.title) + ' ' + escapeHTML(label) + ', 바꾸기">' +
+          escapeHTML(label) + icon('edit', 14) + '</button>';
+      }).join('');
     }).join('');
+  }
+
+  function labelsOf(list, ids) {
+    return ids.map(function (id) { var o = find(list, id); return o ? o.label : ''; }).filter(Boolean).join(' · ');
+  }
+
+  /** 상품 정보 (카드 '더 보기' · 진열대 상세 보기에서 함께 씀) */
+  function factsHTML(g) {
+    return '<div><dt>카테고리</dt><dd>' + escapeHTML(labelsOf(CATEGORIES, [g.category])) + '</dd></div>' +
+      '<div><dt>주요 특징</dt><dd>' + escapeHTML(g.features.join(' · ')) + '</dd></div>' +
+      '<div><dt>추천 대상</dt><dd>' + escapeHTML(labelsOf(WHO, g.who)) + '</dd></div>' +
+      '<div><dt>추천 목적</dt><dd>' + escapeHTML(labelsOf(OCC, g.occasion)) + '</dd></div>';
   }
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -342,11 +419,11 @@
         '<button class="wish-btn' + (on ? ' is-on' : '') + '" type="button" data-wish="' + g.id + '" aria-pressed="' + on + '" aria-label="' + escapeHTML(g.name) + ' 찜하기">' + icon('heart', 20) + '</button>' +
       '</div>' +
       '<div class="gift-body">' +
-        '<p class="gift-no">No. ' + pad2(g.id) + '</p>' +
+        '<p class="gift-no">No. ' + pad2(g.id) + ' · ' + escapeHTML(labelsOf(CATEGORIES, [g.category])) + '</p>' +
         '<h3 class="gift-name">' + escapeHTML(g.name) + '</h3>' +
         '<p class="gift-price">' + escapeHTML(g.price) + '</p>' +
         '<p class="gift-reason">' + escapeHTML(g.reason) + '</p>' +
-        '<div class="gift-detail" id="' + detailId + '" hidden><p>' + escapeHTML(g.detail) + '</p></div>' +
+        '<div class="gift-detail" id="' + detailId + '" hidden><p>' + escapeHTML(g.detail) + '</p><dl class="gift-facts">' + factsHTML(g) + '</dl></div>' +
         '<ul class="tags" aria-label="키워드">' + g.keywords.map(function (k) { return '<li>#' + escapeHTML(k) + '</li>'; }).join('') + '</ul>' +
         '<div class="gift-actions">' +
           '<button class="text-btn text-btn--sub" type="button" data-more aria-expanded="false" aria-controls="' + detailId + '"><span class="more-label">더 보기</span>' + icon('chevronDown', 16) + '</button>' +
@@ -366,6 +443,7 @@
     var html = items.map(function (item, i) { return cardHTML(item, state.shown + i + 1); }).join('');
     grid.insertAdjacentHTML('beforeend', html);
     state.shown += items.length;
+    rememberShown(items.map(function (it) { return it.gift.id; }));
     // '비슷한 선물' 안내
     var hasSimilar = state.pool.slice(0, state.shown).some(function (it) { return it.similar; });
     $('#resultNote').hidden = !hasSimilar;
@@ -377,7 +455,7 @@
   function recommend(opts) {
     opts = opts || {};
     var sel = getSelection();
-    if (!sel.who || !sel.budget || !sel.occ) return;
+    if (!sel.who || !sel.budget) return;
 
     state.sel = sel;
     state.pool = buildPool(sel);
@@ -567,7 +645,7 @@
      ====================================================== */
   function shareURL(sel) {
     var base = location.href.split(/[?#]/)[0];
-    return base + '?who=' + sel.who + '&budget=' + sel.budget + '&occ=' + sel.occ;
+    return base + '?who=' + sel.who + '&budget=' + sel.budget + (sel.occ.length ? '&occ=' + sel.occ.join(',') : '');
   }
 
   function copyText(text) {
@@ -605,10 +683,12 @@
 
   function applyURLParams() {
     var p = new URLSearchParams(location.search);
-    var who = p.get('who'), budget = p.get('budget'), occ = p.get('occ');
-    var ok = find(WHO, who) && find(BUDGET, budget) && find(OCC, occ);
-    if (!ok) return false;
-    setChoice('who', who); setChoice('budget', budget); setChoice('occ', occ);
+    var who = p.get('who'), budget = p.get('budget');
+    if (!find(WHO, who) || !find(BUDGET, budget)) return false;
+    setChoice('who', who); setChoice('budget', budget);
+    (p.get('occ') || '').split(',').forEach(function (id) {
+      (OCC_LEGACY[id] || [id]).forEach(function (o) { if (find(OCC, o)) setChoice('occ', o); });
+    });
     updateFinder();
     recommend({ silent: true });
     return true;
@@ -620,11 +700,10 @@
   var OCC_EN = { birthday: 'Birthday', anniversary: 'Anniversary', thanks: 'Thanks', housewarming: 'Housewarming', congrats: 'Graduation', cheer: 'Cheer up' };
   // 카테고리 카드로 보여 줄 날 (이미지 카드 5개). 빠진 날은 아래 '그 밖의 날' 글자 링크로
   var FEATURED_OCC = ['birthday', 'anniversary', 'housewarming', 'thanks', 'congrats'];
-  var CARD_LABEL = { congrats: '취업·졸업', cheer: '응원·위로' };
 
   // 이미지 + 카테고리명만. 카드 전체가 하나의 버튼 (누르면 그 날을 골라 선물 찾기로 이동)
   function occasionCardHTML(o) {
-    var name = CARD_LABEL[o.id] || titleOf(o);
+    var name = o.label;
     return '<button class="occasion-card" type="button" data-occasion="' + o.id + '" aria-label="' + escapeHTML(name) + ' 선물 찾기">' +
       '<span class="occasion-media has-photo">' + icon(o.icon, 40) + imgHTML(OCC_IMAGE[o.id], 750) + '</span>' +
       '<span class="occasion-name">' + escapeHTML(name) + '<span class="occasion-en" lang="en">' + OCC_EN[o.id] + '</span></span>' +
@@ -633,20 +712,20 @@
 
   function renderOccasions() {
     $('#occasionGrid').innerHTML = FEATURED_OCC.map(function (id) {
-      return occasionCardHTML(find(OCC, id));
+      return occasionCardHTML(find(OCC_CARDS, id));
     }).join('');
 
-    var rest = OCC.filter(function (o) { return FEATURED_OCC.indexOf(o.id) < 0; });
+    var rest = OCC_CARDS.filter(function (o) { return FEATURED_OCC.indexOf(o.id) < 0; });
     $('#occasionMore').hidden = rest.length === 0;
     $('#occasionMore').innerHTML = !rest.length ? '' : '<span class="occasion-more-label">그 밖의 날</span>' + rest.map(function (o) {
-      return '<button class="more-link" type="button" data-occasion="' + o.id + '">' + escapeHTML(CARD_LABEL[o.id] || titleOf(o)) + '</button>';
+      return '<button class="more-link" type="button" data-occasion="' + o.id + '">' + escapeHTML(o.label) + '</button>';
     }).join('');
   }
 
   function onOccasionClick(e) {
     var btn = e.target.closest('[data-occasion]');
     if (!btn) return;
-    setChoice('occ', btn.getAttribute('data-occasion'));
+    find(OCC_CARDS, btn.getAttribute('data-occasion')).picks.forEach(function (id) { setChoice('occ', id); });
     updateFinder();
     focusFinder();
   }
@@ -659,12 +738,12 @@
      카드를 누르면 그날에 맞는 '그날'(+ 받는 사람)을 골라 둔 채 선물 찾기로 이동
      ------------------------------------------------------ */
   var SPECIAL_DATES = [
-    { id: 'valentine', month: 2,  day: 14, name: '발렌타인데이', en: "Valentine's Day", desc: '초콜릿과 함께 좋아하는 마음을 전하는 날', occ: 'anniversary', who: 'lover' },
-    { id: 'whiteday',  month: 3,  day: 14, name: '화이트데이',   en: 'White Day',       desc: '달콤한 선물로 받은 마음에 답하는 날',   occ: 'anniversary', who: 'lover' },
-    { id: 'parents',   month: 5,  day: 8,  name: '어버이날',     en: "Parents' Day",    desc: '카네이션과 함께 부모님께 고마움을 전하는 날', occ: 'thanks', who: 'parents' },
-    { id: 'teacher',   month: 5,  day: 15, name: '스승의 날',    en: "Teachers' Day",   desc: '고마운 선생님께 작은 감사를 건네는 날', occ: 'thanks' },
-    { id: 'pepero',    month: 11, day: 11, name: '빼빼로데이',   en: 'Pepero Day',      desc: '가까운 사람과 가볍게 달콤함을 나누는 날', occ: 'thanks', who: 'friend' },
-    { id: 'christmas', month: 12, day: 25, name: '크리스마스',   en: 'Christmas',       desc: '한 해를 함께한 사람에게 선물을 건네는 날', occ: 'anniversary' }
+    { id: 'valentine', month: 2,  day: 14, name: '발렌타인데이', en: "Valentine's Day", desc: '초콜릿과 함께 좋아하는 마음을 전하는 날', occ: 'valentine', who: 'lover' },
+    { id: 'whiteday',  month: 3,  day: 14, name: '화이트데이',   en: 'White Day',       desc: '달콤한 선물로 받은 마음에 답하는 날',   occ: 'whiteday', who: 'lover' },
+    { id: 'parents',   month: 5,  day: 8,  name: '어버이날',     en: "Parents' Day",    desc: '카네이션과 함께 부모님께 고마움을 전하는 날', occ: 'parentsday', who: 'parents' },
+    { id: 'teacher',   month: 5,  day: 15, name: '스승의 날',    en: "Teachers' Day",   desc: '고마운 선생님께 작은 감사를 건네는 날', occ: 'teachersday' },
+    { id: 'pepero',    month: 11, day: 11, name: '빼빼로데이',   en: 'Pepero Day',      desc: '가까운 사람과 가볍게 달콤함을 나누는 날', occ: 'justbecause', who: 'friend' },
+    { id: 'christmas', month: 12, day: 25, name: '크리스마스',   en: 'Christmas',       desc: '한 해를 함께한 사람에게 선물을 건네는 날', occ: 'christmas' }
   ];
   IMAGES.date_valentine = { src: 'images/dates/date-valentine.jpg', alt: '뚜껑을 연 금빛 초콜릿 상자' };
   IMAGES.date_whiteday  = { src: 'images/dates/date-whiteday.jpg',  alt: '초록·분홍·흰색 마카롱 세 개를 쌓은 모습' };
@@ -719,7 +798,7 @@
     updateFinder();
     focusFinder();
     var who = sd.who ? find(WHO, sd.who) : null;
-    toast(sd.name + ' 선물: ' + (who ? titleOf(who) + ' · ' : '') + titleOf(find(OCC, sd.occ)) + '로 골라 뒀어요');
+    toast(sd.name + ' 선물 조건' + (who ? '(' + titleOf(who) + ')' : '') + '을 골라 뒀어요');
   });
 
   /* ------------------------------------------------------
@@ -998,7 +1077,7 @@
 
   /* 갤러리(gallery.js)가 같은 사진·아이콘·찜·공유 도구를 쓰도록 꺼내 둠 (기존 로직은 그대로) */
   window.GIFTE = {
-    GIFTS: GIFTS, GIFT_BY_ID: GIFT_BY_ID, WHO: WHO, BUDGET: BUDGET, OCC: OCC,
+    GIFTS: GIFTS, GIFT_BY_ID: GIFT_BY_ID, WHO: WHO, BUDGET: BUDGET, OCC: OCC, CATEGORIES: CATEGORIES, factsHTML: factsHTML,
     IMAGES: IMAGES, GIFT_IMAGE: GIFT_IMAGE,
     icon: icon, escapeHTML: escapeHTML, shopURL: shopURL,
     isWished: isWished, toggleWish: toggleWish, copyText: copyText, toast: toast

@@ -33,9 +33,8 @@
   }
   function giftOf(i) { return G.GIFT_BY_ID[SHOWCASE[i]]; }
   function photoOf(g) { return G.IMAGES[G.GIFT_IMAGE[g.id]]; }
-  function categoryOf(g) { return labelOf(G.OCC, g.occasion[0]); }
+  function categoryOf(g) { return labelOf(G.CATEGORIES, g.category); }
   function whoText(g) { return g.who.map(function (w) { return labelOf(G.WHO, w); }).join(' · '); }
-  function occText(g) { return g.occasion.map(function (o) { return labelOf(G.OCC, o); }).join(' · '); }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
   var SVG = {
@@ -245,8 +244,7 @@
         '<p class="gift-modal-reason">' + esc(g.reason) + '</p>' +
         '<dl class="gift-modal-facts">' +
           '<div><dt>가격대</dt><dd>' + esc(g.price) + ' <span>(참고용)</span></dd></div>' +
-          '<div><dt>추천 대상</dt><dd>' + esc(whoText(g)) + '</dd></div>' +
-          '<div><dt>어울리는 날</dt><dd>' + esc(occText(g)) + '</dd></div>' +
+          G.factsHTML(g) +
         '</dl>' +
         '<p class="gift-modal-detail">' + esc(g.detail) + '</p>' +
         '<ul class="tags" aria-label="키워드">' + g.keywords.map(function (k) { return '<li>#' + esc(k) + '</li>'; }).join('') + '</ul>' +

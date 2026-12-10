@@ -738,6 +738,12 @@ h2 .en {
   transition: background-color .25s var(--ease), color .25s var(--ease);
 }
 .q-num .icon { display: none; }
+.q-hint { margin-left: auto; font-size: var(--fs-14); font-weight: 400; letter-spacing: 0; color: var(--text-sub); text-align: right; }
+.question legend .q-num { flex: none; }
+@media (max-width: 640px) {
+  .question legend { flex-wrap: wrap; row-gap: 4px; }
+  .q-hint { flex-basis: 100%; margin-left: 42px; text-align: left; }
+}
 .question.is-done .q-num { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
 .question.is-done .q-num .num-text { display: none; }
 .question.is-done .q-num .icon { display: inline-flex; }
@@ -854,6 +860,9 @@ h2 .en {
   background: rgba(36, 74, 56, .05); border-left: 2px solid var(--accent);
   font-size: var(--fs-15); line-height: 1.75; color: var(--text-sub);
 }
+.gift-facts { display: grid; gap: 8px; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--glass-line); font-size: var(--fs-14); line-height: 1.6; }
+.gift-facts div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; }
+.gift-facts dd { margin: 0; font-weight: 600; color: var(--text); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tags li {
   padding: 7px 11px; border-radius: 999px;
