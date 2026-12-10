@@ -192,7 +192,7 @@ img.photo {
 
 /* ---------- 영문 디스플레이 글꼴 ---------- */
 .logo, h1, .en, .eyebrow-no, .step-num, .occasion-en,
-.gift-no, .gallery-kicker, .showcase-meta, .glass-pill {
+.gift-no, .showcase-meta, .glass-pill {
   font-family: var(--font-display);
 }
 
@@ -417,16 +417,7 @@ html.dock-on .side-dock {
 }
 
 .gallery-head { text-align: center; padding: 0 var(--gutter); animation: fade-up .9s var(--ease) .2s backwards; }
-.gallery-kicker {
-  display: inline-flex; align-items: center; gap: 12px;
-  font-size: var(--fs-12); font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
-  color: var(--accent);
-}
-.gallery-kicker .rule { width: 36px; height: 1px; background: currentColor; opacity: .7; }
-/* 겨울 포인트: 작은 솔가지 + 샴페인 열매 (장식은 이것과 리본 두 가지뿐) */
-.gallery-kicker .sprig { flex: none; color: var(--forest); }
 .gallery-title {
-  margin-top: 10px;
   font-size: clamp(28px, 18px + 2.4vw, 50px); font-weight: 800; line-height: 1; letter-spacing: -0.045em;
   text-transform: uppercase; color: var(--text);
 }
@@ -1631,7 +1622,6 @@ html.intro-return body { animation: intro-fade-in .45s var(--ease) both; }
   .toast { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 72px); }
 
   /* 진열대 제목: 키커는 한 줄만, 제목은 두 줄로 또렷하게 */
-  .gallery-kicker span:first-of-type, .gallery-kicker .rule { display: none; }
   .gallery-title { font-size: clamp(26px, 8vw, 34px); }
   .gallery-title span { display: block; margin-top: 2px; }
 
@@ -1696,7 +1686,6 @@ html.intro-return body { animation: intro-fade-in .45s var(--ease) both; }
 /* 키가 낮은 가로 화면: 진열대 제목을 줄여 카드에 자리를 내줌 */
 @media (max-height: 640px) and (min-width: 768px) {
   .gallery-title { font-size: clamp(24px, 3.2vh + 6px, 34px); }
-  .gallery-kicker { display: none; }
 }
 
 @keyframes float-up-center { from { opacity: 0; transform: translate(-50%, 14px); } to { opacity: 1; transform: translateX(-50%); } }
