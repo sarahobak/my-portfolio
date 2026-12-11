@@ -17,7 +17,7 @@
   var esc = G.escapeHTML;
 
   /* 진열할 선물 (gifts.js id) — 사진: 문구 · 뷰티 · 향초 · 머그 · 꽃 · 주얼리 · 홈 데코 */
-  var SHOWCASE = [12, 3, 2, 30, 28, 49, 13].filter(function (id) {
+  var SHOWCASE = [41, 49, 28, 50, 47, 109, 125].filter(function (id) {
     return G.GIFT_BY_ID[id] && G.IMAGES[G.GIFT_IMAGE[id]];
   });
   if (!SHOWCASE.length) return;
@@ -49,7 +49,7 @@
     return '<li class="showcase" data-index="' + i + '" aria-roledescription="slide" aria-label="' + (i + 1) + ' / ' + N + ', ' + esc(g.name) + '">' +
       '<article class="showcase-card">' +
         '<div class="showcase-media">' +
-          '<img src="' + im.src + '" alt="' + esc(im.alt) + '" width="800" height="800" decoding="async"' + (i === current ? '' : ' loading="lazy"') + '>' +
+          '<img src="' + im.src + '" alt="' + esc(im.alt) + '" width="800" height="800" referrerpolicy="no-referrer" decoding="async"' + (i === current ? '' : ' loading="lazy"') + '>' +
           '<div class="showcase-controls">' +
             '<button class="glass-circle glass-circle--sm" type="button" data-carousel="prev" aria-label="이전 선물">' + G.icon('chevronDown', 16) + '</button>' +
             '<button class="glass-pill" type="button" data-carousel="expand" aria-haspopup="dialog">' + SVG.expand + '<span>Expand</span></button>' +
@@ -58,7 +58,7 @@
           '<div class="showcase-menu" role="menu" hidden>' +
             '<button type="button" role="menuitem" data-menu="wish">찜 목록 열기</button>' +
             '<button type="button" role="menuitem" data-menu="share">이 선물 링크 복사</button>' +
-            '<a role="menuitem" href="' + G.shopURL(g.name) + '" target="_blank" rel="noopener noreferrer">쇼핑몰에서 찾아보기<span class="sr-only">(새 창)</span></a>' +
+            '<a role="menuitem" href="' + G.giftURL(g) + '" target="_blank" rel="noopener noreferrer">쇼핑몰에서 찾아보기<span class="sr-only">(새 창)</span></a>' +
           '</div>' +
         '</div>' +
         '<div class="showcase-body">' +
@@ -134,7 +134,7 @@
     var g = giftOf(current);
     var im = photoOf(g);
     function fill() {
-      $('#panelThumb').innerHTML = '<img src="' + im.src + '" alt="" width="96" height="96" decoding="async">';
+      $('#panelThumb').innerHTML = '<img src="' + im.src + '" alt="" width="96" height="96" referrerpolicy="no-referrer" decoding="async">';
       $('#panelName').textContent = g.name;
       $('#panelMeta').textContent = categoryOf(g) + ' · ' + g.price + ' · ' + whoText(g);
     }
@@ -237,20 +237,20 @@
     modalReturn = from || document.activeElement;
     modalCard.innerHTML =
       '<button class="glass-circle gift-modal-close" type="button" data-modal-close aria-label="상세 보기 닫기">' + G.icon('x', 18) + '</button>' +
-      '<div class="gift-modal-media"><img src="' + im.src + '" alt="' + esc(im.alt) + '" width="800" height="800"></div>' +
+      '<div class="gift-modal-media"><img src="' + im.src + '" alt="' + esc(im.alt) + '" width="800" height="800" referrerpolicy="no-referrer"></div>' +
       '<div class="gift-modal-body">' +
         '<p class="showcase-meta"><span lang="en">No. ' + pad2(g.id) + '</span><span>' + esc(categoryOf(g)) + '</span></p>' +
         '<h2 class="gift-modal-name" id="giftModalName">' + esc(g.name) + '</h2>' +
         '<p class="gift-modal-reason">' + esc(g.reason) + '</p>' +
         '<dl class="gift-modal-facts">' +
-          '<div><dt>가격대</dt><dd>' + esc(g.price) + ' <span>(참고용)</span></dd></div>' +
+          '<div><dt>' + (g.url ? '가격' : '가격대') + '</dt><dd>' + esc(g.price) + ' <span>(' + (g.url ? esc(g.checked) + ' 확인' : '참고용') + ')</span></dd></div>' +
           G.factsHTML(g) +
         '</dl>' +
         '<p class="gift-modal-detail">' + esc(g.detail) + '</p>' +
         '<ul class="tags" aria-label="키워드">' + g.keywords.map(function (k) { return '<li>#' + esc(k) + '</li>'; }).join('') + '</ul>' +
         '<div class="gift-modal-actions">' +
           '<button class="btn btn-ghost btn-md gift-modal-wish' + (on ? ' is-on' : '') + '" type="button" data-wish="' + g.id + '" aria-pressed="' + on + '" aria-label="' + esc(g.name) + ' 찜하기">' + G.icon('heart', 18) + '<span>찜하기</span></button>' +
-          '<a class="btn btn-primary btn-md" href="' + G.shopURL(g.name) + '" target="_blank" rel="noopener noreferrer">쇼핑몰에서 찾아보기' + G.icon('external', 16) + '<span class="sr-only">(새 창)</span></a>' +
+          '<a class="btn btn-primary btn-md" href="' + G.giftURL(g) + '" target="_blank" rel="noopener noreferrer">' + (g.url ? '판매 페이지 보기' : '쇼핑몰에서 찾아보기') + G.icon('external', 16) + '<span class="sr-only">(새 창)</span></a>' +
         '</div>' +
       '</div>';
     modal.hidden = false;

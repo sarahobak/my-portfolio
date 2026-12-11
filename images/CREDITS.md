@@ -310,3 +310,7 @@ GIFTÉ 리뉴얼 뒤로는 `banner-gift-box.jpg`, `default.jpg`(분홍 리본 �
 | gift-130.jpg | 하드 캐리어 | https://unsplash.com/photos/5SWgIJSsVJo | Kit (formerly ConvertKit) |
 | gift-131.jpg | 가죽 여권 지갑 | https://unsplash.com/photos/FMuxPtlE89E | Sidney Pearce |
 | gift-132.jpg | 견과·건과일 선물 세트 | https://unsplash.com/photos/pUa1On18Jno | Maksim Shutov |
+
+## products.js 상품 사진
+
+`products.js`(id 133부터)의 사진은 저장소에 복사하지 않고 각 판매처의 공식 상품 사진 주소를 그대로 불러옵니다. 저작권은 각 브랜드와 판매처에 있으며, 출처는 상품마다 적힌 `seller`와 `url`입니다.

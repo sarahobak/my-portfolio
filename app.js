@@ -159,6 +159,9 @@
     return 'https://search.shopping.naver.com/search/all?query=' + encodeURIComponent(name);
   }
 
+  // 판매 페이지를 확인한 상품(url 있음)은 그 페이지로, 나머지는 쇼핑 검색으로
+  function giftURL(g) { return g.url ? escapeHTML(g.url) : shopURL(g.name); }
+
   /* 사진 (images/CREDITS.md 참고) */
   var IMAGES = {};
   var DEFAULT_IMAGE = 'images/default-neutral.jpg';
@@ -186,7 +189,7 @@
   function imgHTML(key, size) {
     var im = IMAGES[key];
     if (!im) return '';
-    return '<img class="photo" src="' + im.src + '" alt="' + escapeHTML(im.alt) + '" width="' + size + '" height="' + size + '" loading="lazy" decoding="async">';
+    return '<img class="photo" src="' + im.src + '" alt="' + escapeHTML(im.alt) + '" width="' + size + '" height="' + size + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
   }
 
   // 사진을 못 불러오면 깨진 그림 대신 기본 이미지로, 그것도 안 되면 사진을 빼고 아이콘 그림을 보여 줌
@@ -401,10 +404,12 @@
 
   /** 상품 정보 (카드 '더 보기' · 진열대 상세 보기에서 함께 씀) */
   function factsHTML(g) {
-    return '<div><dt>카테고리</dt><dd>' + escapeHTML(labelsOf(CATEGORIES, [g.category])) + '</dd></div>' +
+    return (g.brand ? '<div><dt>예시 상품</dt><dd>' + escapeHTML(g.brand) + '</dd></div>' : '') +
+      '<div><dt>카테고리</dt><dd>' + escapeHTML(labelsOf(CATEGORIES, [g.category])) + '</dd></div>' +
       '<div><dt>주요 특징</dt><dd>' + escapeHTML(g.features.join(' · ')) + '</dd></div>' +
       '<div><dt>추천 대상</dt><dd>' + escapeHTML(labelsOf(WHO, g.who)) + '</dd></div>' +
-      '<div><dt>추천 목적</dt><dd>' + escapeHTML(labelsOf(OCC, g.occasion)) + '</dd></div>';
+      '<div><dt>추천 목적</dt><dd>' + escapeHTML(labelsOf(OCC, g.occasion)) + '</dd></div>' +
+      (g.url ? '<div><dt>판매처</dt><dd>' + escapeHTML(g.seller) + ' (' + escapeHTML(g.checked) + ' 가격 확인)</dd></div>' : '');
   }
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -427,7 +432,7 @@
         '<ul class="tags" aria-label="키워드">' + g.keywords.map(function (k) { return '<li>#' + escapeHTML(k) + '</li>'; }).join('') + '</ul>' +
         '<div class="gift-actions">' +
           '<button class="text-btn text-btn--sub" type="button" data-more aria-expanded="false" aria-controls="' + detailId + '"><span class="more-label">더 보기</span>' + icon('chevronDown', 16) + '</button>' +
-          '<a class="text-btn" href="' + shopURL(g.name) + '" target="_blank" rel="noopener noreferrer">상품 찾아보기' + icon('external', 16) + '<span class="sr-only">(새 창)</span></a>' +
+          '<a class="text-btn" href="' + giftURL(g) + '" target="_blank" rel="noopener noreferrer">' + (g.url ? '판매 페이지 보기' : '상품 찾아보기') + icon('external', 16) + '<span class="sr-only">(새 창)</span></a>' +
         '</div>' +
       '</div>' +
     '</article>';
@@ -582,7 +587,7 @@
         '<div class="wish-thumb' + (GIFT_IMAGE[g.id] ? ' has-photo' : '') + '">' + icon(g.icon, 32) + imgHTML(GIFT_IMAGE[g.id], 160) + '</div>' +
         '<div><p class="wish-name">' + escapeHTML(g.name) + '</p>' +
           '<p class="wish-meta">' + escapeHTML(g.price) + ' · #' + g.keywords.map(escapeHTML).join(' #') + '</p>' +
-          '<a class="text-btn" href="' + shopURL(g.name) + '" target="_blank" rel="noopener noreferrer">상품 찾아보기' + icon('external', 16) + '<span class="sr-only">(새 창)</span></a></div>' +
+          '<a class="text-btn" href="' + giftURL(g) + '" target="_blank" rel="noopener noreferrer">' + (g.url ? '판매 페이지 보기' : '상품 찾아보기') + icon('external', 16) + '<span class="sr-only">(새 창)</span></a></div>' +
         '<button class="icon-btn" type="button" data-unwish="' + g.id + '" aria-label="' + escapeHTML(g.name) + ' 찜 풀기">' + icon('x', 20) + '</button>' +
       '</li>';
     }).join('');
@@ -1079,7 +1084,7 @@
   window.GIFTE = {
     GIFTS: GIFTS, GIFT_BY_ID: GIFT_BY_ID, WHO: WHO, BUDGET: BUDGET, OCC: OCC, CATEGORIES: CATEGORIES, factsHTML: factsHTML,
     IMAGES: IMAGES, GIFT_IMAGE: GIFT_IMAGE,
-    icon: icon, escapeHTML: escapeHTML, shopURL: shopURL,
+    icon: icon, escapeHTML: escapeHTML, giftURL: giftURL,
     isWished: isWished, toggleWish: toggleWish, copyText: copyText, toast: toast
   };
 
